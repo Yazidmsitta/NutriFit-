@@ -1,0 +1,68 @@
+{
+  "model_scope": "5 automatic exercise classes plus unknown",
+  "classes": [
+    "biceps_curl",
+    "push_up",
+    "shoulder_press",
+    "squat",
+    "deadlift",
+    "unknown"
+  ],
+  "known_classes": [
+    "biceps_curl",
+    "push_up",
+    "shoulder_press",
+    "squat",
+    "deadlift"
+  ],
+  "unknown_contains": [
+    "bench_press",
+    "pull_up"
+  ],
+  "window_size": 45,
+  "feature_count": 140,
+  "split_unit": "participant for multiview; source-video otherwise",
+  "windows": {
+    "train": 1622,
+    "validation": 1238,
+    "test": 692
+  },
+  "windows_per_class": {
+    "train": {
+      "biceps_curl": 360,
+      "push_up": 360,
+      "shoulder_press": 360,
+      "squat": 360,
+      "deadlift": 144,
+      "unknown": 38
+    },
+    "validation": {
+      "biceps_curl": 331,
+      "push_up": 220,
+      "shoulder_press": 322,
+      "squat": 329,
+      "deadlift": 33,
+      "unknown": 3
+    },
+    "test": {
+      "biceps_curl": 173,
+      "push_up": 92,
+      "shoulder_press": 160,
+      "squat": 155,
+      "deadlift": 98,
+      "unknown": 14
+    }
+  },
+  "rejected_sequences": {
+    "train": [],
+    "validation": [],
+    "test": []
+  },
+  "production_note": "Pilot model only. Do not present classes kept in unknown as detected exercises.",
+  "test_loss": 0.4503391981124878,
+  "test_window_accuracy": 0.865606963634491,
+  "test_video_accuracy": 0.9384615384615385,
+  "test_video_count": 130,
+  "epochs_completed": 33,
+  "model_path": "models\\core_automatic_5ex_unknown.keras"
+}
