@@ -1,0 +1,15 @@
+fastapi==0.115.6
+uvicorn[standard]==0.30.6
+pydantic==2.7.3
+opencv-python==4.9.0.80
+mediapipe==0.10.14
+numpy==1.23.5
+tensorflow==2.16.1
+keras==3.3.3
+joblib==1.4.2
+scikit-learn==1.5.0
+matplotlib==3.9.0
+# Phase A security: Firebase ID-token verification on every protected route.
+firebase-admin==6.5.0
+# Phase B security: async HTTP client for Kimi LLM proxy (see app/llm.py).
+httpx==0.27.2
