@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Live : Squats — Smart NutriFit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gym-blue': '#0B5ED7',
+        'nutrition-green': '#16A34A',
+        'coach-purple': '#6D28D9',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'light-primary': '#0B5ED7',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F5F8FC',
+        'light-on-surface': '#0F172A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-secondary': '#4ADE80',
+        'dark-on-secondary': '#0F172A',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#0F172A',
+        'dark-surface': '#0B1120',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="min-h-[1024px] bg-dark-surface text-dark-on-surface font-body antialiased relative overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Full-screen Camera View with Skeleton Overlay -->
+  <div class="absolute inset-0">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkuoZy84szfGdqwhbql7H3XkOKD9rWtoUsWMmIbQmI5R70f0GpBwfD6IHeFlcMy8kepgH7Vx7dFjTtwA_316D9aJVYLKa4Yii5WPf7d2s6kezhnvC5T1LJetTjSMByYYfyp5gsSIcodBOF-XPSplxmwlv28XCxS5m2dDrS9EzAYQ5crbX-ok7gMhdcUdT0XBSuUlx01Od3yYjL-PgCrOgJNKvPEuQxb8g-7_NGPIwmgpYevnquDvPp8So" alt="Vue caméra en direct" class="w-full h-full object-cover opacity-80">
+    <!-- Neon Skeleton Overlay SVG -->
+    <svg viewBox="0 0 800 600" class="absolute inset-0 w-full h-full pointer-events-none">
+      <line x1="400" y1="140" x2="400" y2="290" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"></line>
+      <line x1="400" y1="180" x2="330" y2="230" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"></line>
+      <line x1="400" y1="180" x2="470" y2="230" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"></line>
+      <line x1="400" y1="290" x2="340" y2="390" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"></line>
+      <line x1="340" y1="390" x2="350" y2="500" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"></line>
+      <line x1="400" y1="290" x2="460" y2="390" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"></line>
+      <line x1="460" y1="390" x2="450" y2="500" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"></line>
+      <circle cx="400" cy="140" r="8" fill="#60A5FA"></circle>
+      <circle cx="340" cy="390" r="8" fill="#4ADE80"></circle>
+      <circle cx="460" cy="390" r="8" fill="#4ADE80"></circle>
+    </svg>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="relative z-10 p-6 flex items-center justify-between">
+    <div class="flex items-center gap-3 px-4 py-2 rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline">
+      <span class="w-2.5 h-2.5 rounded-full bg-success"></span>
+      <span class="font-headline text-title-md">Squats</span>
+      <span class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">02:14</span>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1.5 rounded-full bg-dark-surface-container/80 backdrop-blur-md font-mono text-mono-md text-dark-secondary">24 FPS</span>
+      <button type="button" aria-label="Activer/couper la voix" class="p-2.5 rounded-full bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline">
+        <i data-lucide="volume-2" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Center Counter & Angle Badges -->
+  <main class="relative z-10 px-6 flex items-center justify-between">
+    <div class="p-6 rounded-lg bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline text-center">
+      <p class="font-headline text-display-lg text-dark-secondary tabular-nums">12</p>
+      <p class="text-label-lg text-dark-on-surface-variant">répétitions valides</p>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <span class="px-3 py-1.5 rounded-md bg-dark-surface-container/80 backdrop-blur-md font-mono text-mono-md">Genou : 92°</span>
+      <span class="px-3 py-1.5 rounded-md bg-dark-surface-container/80 backdrop-blur-md font-mono text-mono-md">Hanche : 88°</span>
+    </div>
+  </main>
+
+  <!-- Bottom Feedback Banner & Controls -->
+  <footer class="relative z-10 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="px-5 py-3 rounded-lg bg-success text-light-on-secondary font-headline text-title-md shadow-lg">
+      Bonne posture — continuez ainsi !
+    </div>
+    <div class="flex items-center gap-3">
+      <button type="button" class="px-6 py-3.5 rounded-md bg-dark-surface-container border border-dark-outline text-label-lg">Pause</button>
+      <a href="../coach-summary/BilanSeance.html" class="px-6 py-3.5 rounded-md bg-error text-light-on-primary text-label-lg">Terminer</a>
+    </div>
+  </footer>
+
+
+</body></html>

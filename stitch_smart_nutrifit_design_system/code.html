@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-surface":"#131b2e","surface-variant":"#dae2fd","surface-container-lowest":"#ffffff","on-secondary-container":"#00743a","on-tertiary-fixed":"#22005d","on-secondary-fixed-variant":"#005227","on-primary":"#ffffff","surface-container-low":"#f2f3ff","background":"#faf8ff","primary":"#0043b1","primary-container":"#1e5bd8","secondary-fixed-dim":"#65de8b","inverse-primary":"#b3c5ff","on-tertiary":"#ffffff","on-error":"#ffffff","outline-variant":"#c3c6d6","surface-dim":"#d2d9f4","surface-container-highest":"#dae2fd","on-primary-fixed-variant":"#003ea6","tertiary":"#5824c1","error":"#ba1a1a","on-primary-container":"#d9e0ff","on-surface-variant":"#434654","surface-bright":"#faf8ff","on-error-container":"#93000a","on-primary-fixed":"#00184a","secondary-container":"#82fba4","inverse-on-surface":"#eef0ff","secondary-fixed":"#82fba4","surface-container-high":"#e2e7ff","tertiary-fixed":"#e9ddff","primary-fixed":"#dbe1ff","inverse-surface":"#283044","primary-fixed-dim":"#b3c5ff","tertiary-fixed-dim":"#cfbcff","on-tertiary-container":"#e8dcff","outline":"#737686","surface-tint":"#1255d2","surface-container":"#eaedff","on-secondary-fixed":"#00210c","surface":"#faf8ff","secondary":"#006d36","on-background":"#131b2e","on-secondary":"#ffffff","error-container":"#ffdad6","tertiary-container":"#7144da","on-tertiary-fixed-variant":"#531bbc"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-md":"1rem","space-xl":"1.5rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter":"1rem","margin":"1rem","space-lg":"1.25rem"},"fontFamily":{"body-md":["Inter"],"body-lg":["Inter"],"caption":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"label-sm":["Inter"],"headline-lg":["Inter"],"display":["Inter"]},"fontSize":{"body-md":["15px",{"lineHeight":"22px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"caption":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-md":["18px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["14px",{"lineHeight":"20px","fontWeight":"600"}],"label-sm":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-lg":["22px",{"lineHeight":"28px","fontWeight":"700"}],"display":["28px",{"lineHeight":"34px","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-body-md text-on-surface antialiased min-h-screen"><main class="w-full min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full min-h-screen flex flex-col lg:flex-row">
+<!-- LEFT SIDE: Showcase & Brand Identity (Desktop 50%, full on mobile) -->
+<div class="relative w-full lg:w-1/2 min-h-[620px] lg:min-h-screen overflow-hidden flex flex-col justify-between p-6 sm:p-10 lg:p-14 bg-on-surface">
+<!-- Immersive Image Layer with Gradient Scrim -->
+<img alt="Smart NutriFit univers visuel combinant nutrition saine et performance athlétique" class="absolute inset-0 w-full h-full object-cover object-center mix-blend-luminosity opacity-45 transform scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlpR0KWK1Nc0gKT_XAeNwiIwlq2xXf-bQITZ-ilOOXu5592uJipSGPU2aUtnogHvaMgBFZ48h2g3rKPMuRRFtoUrhzTVLpwkFoO6-tkf6thW2s38-WFyt9x_VNvPF6Pgt5YHHkC7rWM0nTXuQP_3h5mxbM8HFUBsDtuvSH44o5jv04b7BwNcwgZyflhkhYiWXZWBDo3Zz42vcXfDicWxexQgv2hhPlxRdYbU6jpj6r"/>
+<!-- Atmospheric Multi-Tone Brand Gradient Overlays -->
+<div class="absolute inset-0 bg-gradient-to-tr from-on-surface via-primary/80 to-tertiary/75 pointer-events-none"></div>
+<div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-secondary/30 blur-3xl pointer-events-none"></div>
+<div class="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-tertiary-container/35 blur-3xl pointer-events-none"></div>
+<!-- Top Branding -->
+<div class="relative z-10 flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-12 h-12 rounded-xl bg-surface-container-lowest/15 backdrop-blur-md flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-surface-container-lowest text-3xl" style="font-variation-settings: 'FILL' 1;">vital_signs</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-lg text-headline-lg text-surface-container-lowest tracking-tight font-bold">Smart NutriFit</span>
+<span class="font-caption text-caption uppercase tracking-wider text-secondary-fixed">Santé & Performance IA</span>
+</div>
+</div>
+<div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-full bg-surface-container-lowest/10 backdrop-blur-md text-surface-container-lowest font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></span>
+<span>IA v3.4 Active</span>
+</div>
+</div>
+<!-- Center Hero Storytelling & Floating Telemetry Cards -->
+<div class="relative z-10 my-auto py-10 max-w-xl">
+<div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-surface-container-lowest/15 backdrop-blur-md text-surface-container-lowest font-label-sm text-label-sm mb-6">
+<span class="material-symbols-outlined text-secondary-fixed text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Plateforme Certifiée Sport & Nutrition</span>
+</div>
+<h1 class="font-display text-display text-surface-container-lowest sm:text-[34px] sm:leading-[42px] font-bold tracking-tight mb-4">
+          Mangez mieux.<br/>Bougez mieux.<br/>
+<span class="text-secondary-fixed">Avec l'IA en temps réel.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-surface-container-highest/90 max-w-lg mb-8 leading-relaxed">
+          L'écosystème tout-en-un pour votre nutrition, vos entraînements et la correction posturale instantanée à chaque séance.
+        </p>
+<!-- Floating Glassmorphism Data Chips / Bento Micro-Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Card 1: Analyse Nutritionnelle -->
+<div class="p-4 rounded-xl bg-surface-container-lowest/15 backdrop-blur-md shadow-md flex items-start space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container text-2xl">restaurant</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-surface-container-lowest truncate">Scan Repas Instantané</span>
+<span class="font-caption text-caption text-secondary-container bg-secondary/30 px-2 py-0.5 rounded-full font-bold">94/100</span>
+</div>
+<p class="font-caption text-caption text-surface-container-highest/80 mt-1">540 kcal • 42g P • 14g L • 61g G</p>
+<!-- Mini Macro Progress Track -->
+<div class="w-full bg-surface-container-lowest/20 h-1.5 rounded-full mt-2.5 overflow-hidden flex">
+<div class="bg-tertiary-fixed-dim h-full w-[40%]"></div>
+<div class="bg-secondary-fixed-dim h-full w-[25%]"></div>
+<div class="bg-primary-fixed-dim h-full w-[35%]"></div>
+</div>
+</div>
+</div>
+<!-- Card 2: Coach Posture 3D IA -->
+<div class="p-4 rounded-xl bg-surface-container-lowest/15 backdrop-blur-md shadow-md flex items-start space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-tertiary-fixed-dim/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary-fixed-dim text-2xl">view_in_ar</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-semibold text-surface-container-lowest truncate">Coach Posture 3D IA</span>
+<span class="font-caption text-caption text-surface-container-lowest bg-tertiary/40 px-2 py-0.5 rounded-full font-bold">60 FPS</span>
+</div>
+<p class="font-caption text-caption text-surface-container-highest/80 mt-1">Capteurs cinématiques actifs</p>
+<div class="flex items-center space-x-1.5 mt-2">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span class="font-caption text-caption text-secondary-fixed-dim font-medium">Alignement Squat Parfait</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Social Proof -->
+<div class="relative z-10 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="flex items-center space-x-3">
+<div class="flex -space-x-2.5 overflow-hidden">
+<div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-caption text-caption font-bold shadow-sm">SM</div>
+<div class="w-9 h-9 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-caption text-caption font-bold shadow-sm">AL</div>
+<div class="w-9 h-9 rounded-full bg-tertiary flex items-center justify-center text-on-tertiary font-caption text-caption font-bold shadow-sm">TK</div>
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface font-caption text-caption font-bold shadow-sm">+9k</div>
+</div>
+<div>
+<p class="font-label-sm text-label-sm font-semibold text-surface-container-lowest">+120 000 sportifs actifs</p>
+<p class="font-caption text-caption text-surface-container-highest/80">font confiance à notre IA au quotidien</p>
+</div>
+</div>
+<div class="flex items-center space-x-1 text-secondary-fixed">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">star_half</span>
+<span class="font-label-sm text-label-sm font-bold text-surface-container-lowest ml-1">4.9/5</span>
+</div>
+</div>
+</div>
+<!-- RIGHT SIDE: Authentication Container (Desktop 50%, full on mobile) -->
+<div class="w-full lg:w-1/2 flex items-center justify-center p-4 sm:p-8 lg:p-12 bg-surface-container-low min-h-screen">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-2xl shadow-xl p-6 sm:p-8 lg:p-10 flex flex-col my-auto">
+<!-- Welcome Header -->
+<div class="mb-6">
+<div class="inline-flex items-center space-x-2 px-2.5 py-1 rounded-full bg-surface-container text-primary font-caption text-caption mb-3">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span>Espace Sécurisé</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+            Bienvenue sur Smart NutriFit
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1.5">
+            Accédez à votre coach intelligent et à votre suivi nutritionnel personnalisé.
+          </p>
+</div>
+<!-- Segmented Tab Switcher (Connexion / Inscription) -->
+<div class="bg-surface-container-low p-1.5 rounded-xl flex items-center mb-6" role="tablist">
+<button aria-selected="true" class="flex-1 py-2.5 px-4 rounded-lg font-label-md text-label-md font-semibold text-center transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center space-x-2 cursor-pointer" id="tab-btn-login" onclick="switchAuthTab('login')" role="tab">
+<span class="material-symbols-outlined text-lg">login</span>
+<span>Connexion</span>
+</button>
+<button aria-selected="false" class="flex-1 py-2.5 px-4 rounded-lg font-label-md text-label-md font-semibold text-center text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center space-x-2 cursor-pointer" id="tab-btn-register" onclick="switchAuthTab('register')" role="tab">
+<span class="material-symbols-outlined text-lg">person_add</span>
+<span>Inscription</span>
+</button>
+</div>
+<!-- SOCIAL LOGIN BUTTONS -->
+<div class="grid grid-cols-2 gap-3 mb-6">
+<button class="h-12 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center space-x-2.5 font-label-md text-label-md transition-all active:scale-[0.985]" type="button">
+<svg class="w-5 h-5 shrink-0" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path>
+</svg>
+<span>Google</span>
+</button>
+<button class="h-12 px-4 rounded-xl bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center space-x-2.5 font-label-md text-label-md transition-all active:scale-[0.985]" type="button">
+<svg class="w-5 h-5 shrink-0 fill-current text-on-surface" viewbox="0 0 24 24">
+<path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.89c.65-.79 1.1-1.89.98-2.99-1 .04-2.14.67-2.82 1.46-.59.68-1.11 1.77-.97 2.85 1.11.09 2.19-.57 2.81-1.32z"></path>
+</svg>
+<span>Apple</span>
+</button>
+</div>
+<!-- Divider with Text -->
+<div class="relative flex items-center justify-center mb-6">
+<div class="w-full h-px bg-surface-container-high"></div>
+<span class="absolute bg-surface-container-lowest px-3 font-caption text-caption text-on-surface-variant uppercase tracking-wider">
+            Ou continuer avec email
+          </span>
+</div>
+<!-- ======================= TAB 1: LOGIN FORM ======================= -->
+<form class="flex flex-col space-y-4" id="form-login" onsubmit="event.preventDefault();">
+<!-- Email Input (Pre-filled Sarah Martin, valid state) -->
+<div class="flex flex-col space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface" for="login-email">
+                Adresse email
+              </label>
+<span class="inline-flex items-center space-x-1 font-caption text-caption text-secondary font-bold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Email vérifié</span>
+</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl pointer-events-none">mail</span>
+<input class="w-full h-12 pl-11 pr-11 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="login-email" placeholder="jean.dupont@exemple.com" required="" type="email" value="sarah.martin@nutrifit.fr"/>
+<span class="material-symbols-outlined absolute right-3.5 text-secondary text-xl pointer-events-none" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Password Input with Show/Hide -->
+<div class="flex flex-col space-y-1.5">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface" for="login-password">
+                Mot de passe
+              </label>
+<a class="font-label-sm text-label-sm font-semibold text-primary hover:text-primary-container transition-colors" href="#forgot">
+                Mot de passe oublié ?
+              </a>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl pointer-events-none">lock</span>
+<input class="w-full h-12 pl-11 pr-11 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="login-password" placeholder="••••••••" required="" type="password" value="Athletique2024!"/>
+<button aria-label="Afficher ou masquer le mot de passe" class="absolute right-3 p-1 text-on-surface-variant hover:text-on-surface rounded-lg transition-colors cursor-pointer" onclick="togglePasswordVisibility('login-password', 'login-eye-icon')" type="button">
+<span class="material-symbols-outlined text-xl" id="login-eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember me Checkbox -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center space-x-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-0 cursor-pointer accent-primary" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Se souvenir de moi pendant 30 jours</span>
+</label>
+</div>
+<!-- Primary Submit Button -->
+<button class="h-12 w-full mt-2 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center space-x-2 shadow-md transition-all active:scale-[0.985] cursor-pointer" type="submit">
+<span>Se connecter</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</form>
+<!-- ======================= TAB 2: REGISTER FORM ======================= -->
+<form class="hidden flex-col space-y-3.5" id="form-register" onsubmit="event.preventDefault();">
+<!-- Full Name -->
+<div class="flex flex-col space-y-1">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface" for="reg-name">
+              Nom complet
+            </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl pointer-events-none">person</span>
+<input class="w-full h-11 pl-11 pr-11 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="reg-name" placeholder="Ex. Thomas Moreau" required="" type="text" value="Sarah Martin"/>
+<span class="material-symbols-outlined absolute right-3.5 text-secondary text-xl pointer-events-none" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Register Email -->
+<div class="flex flex-col space-y-1">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface" for="reg-email">
+              Adresse email professionnelle ou perso
+            </label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl pointer-events-none">mail</span>
+<input class="w-full h-11 pl-11 pr-11 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="reg-email" placeholder="adresse@exemple.fr" required="" type="email" value="sarah.martin@nutrifit.fr"/>
+<span class="material-symbols-outlined absolute right-3.5 text-secondary text-xl pointer-events-none" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Register Password & Strength Meter -->
+<div class="flex flex-col space-y-1">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface" for="reg-password">
+                Mot de passe
+              </label>
+<span class="font-caption text-caption text-secondary font-bold">Sécurité forte</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl pointer-events-none">lock</span>
+<input class="w-full h-11 pl-11 pr-11 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="reg-password" placeholder="Min. 8 caractères" required="" type="password" value="SportifPro2024!"/>
+<button aria-label="Afficher le mot de passe" class="absolute right-3 p-1 text-on-surface-variant hover:text-on-surface rounded-lg transition-colors cursor-pointer" onclick="togglePasswordVisibility('reg-password', 'reg-eye-icon')" type="button">
+<span class="material-symbols-outlined text-xl" id="reg-eye-icon">visibility</span>
+</button>
+</div>
+<!-- Password Real-Time Indicator Bar -->
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden flex space-x-1 mt-1">
+<div class="h-full w-1/3 bg-secondary rounded-full"></div>
+<div class="h-full w-1/3 bg-secondary rounded-full"></div>
+<div class="h-full w-1/3 bg-secondary rounded-full"></div>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant font-caption text-caption pt-0.5">
+<span class="inline-flex items-center text-secondary">
+<span class="material-symbols-outlined text-xs mr-0.5">check</span> 8+ caractères
+              </span>
+<span class="inline-flex items-center text-secondary">
+<span class="material-symbols-outlined text-xs mr-0.5">check</span> 1 chiffre
+              </span>
+<span class="inline-flex items-center text-secondary">
+<span class="material-symbols-outlined text-xs mr-0.5">check</span> 1 majuscule & symbole
+              </span>
+</div>
+</div>
+<!-- Confirm Password (Match State) -->
+<div class="flex flex-col space-y-1">
+<div class="flex items-center justify-between">
+<label class="font-label-sm text-label-sm font-semibold text-on-surface" for="reg-confirm">
+                Confirmation du mot de passe
+              </label>
+<span class="inline-flex items-center space-x-1 font-caption text-caption text-secondary font-bold">
+<span class="material-symbols-outlined text-sm">done_all</span>
+<span>Les mots de passe correspondent</span>
+</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-xl pointer-events-none">lock_reset</span>
+<input class="w-full h-11 pl-11 pr-11 bg-surface-container-low rounded-xl text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none transition-all shadow-sm" id="reg-confirm" placeholder="Confirmez votre mot de passe" required="" type="password" value="SportifPro2024!"/>
+<span class="material-symbols-outlined absolute right-3.5 text-secondary text-xl pointer-events-none" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Terms Checkbox -->
+<div class="pt-1">
+<label class="flex items-start space-x-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 mt-0.5 rounded text-secondary focus:ring-0 cursor-pointer accent-secondary" required="" type="checkbox"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">
+                J'accepte les <a class="text-primary font-semibold hover:underline" href="#cgu">Conditions Générales d'Utilisation</a> et la <a class="text-primary font-semibold hover:underline" href="#privacy">Politique de Confidentialité</a>.
+              </span>
+</label>
+</div>
+<!-- Register Primary Action Button -->
+<button class="h-12 w-full mt-2 rounded-xl bg-secondary hover:bg-on-secondary-container text-on-secondary font-label-md text-label-md font-semibold flex items-center justify-center space-x-2 shadow-md transition-all active:scale-[0.985] cursor-pointer" type="submit">
+<span class="material-symbols-outlined text-xl">bolt</span>
+<span>Créer mon compte Smart NutriFit</span>
+</button>
+</form>
+<!-- Footer Trust & Security Badges -->
+<div class="mt-8 pt-6 border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-3 text-on-surface-variant font-caption text-caption">
+<div class="flex items-center space-x-1.5">
+<span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-medium">Données de santé chiffrées & RGPD</span>
+</div>
+<div class="flex items-center space-x-3">
+<span class="inline-flex items-center space-x-1">
+<span class="material-symbols-outlined text-base">lock</span>
+<span>TLS 1.3 / AES-256</span>
+</span>
+<span>•</span>
+<span class="text-on-surface font-semibold">France HDS</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Logic for Tab Switching & Visibility -->
+<script>
+    function switchAuthTab(targetTab) {
+      const loginForm = document.getElementById('form-login');
+      const registerForm = document.getElementById('form-register');
+      const btnLogin = document.getElementById('tab-btn-login');
+      const btnRegister = document.getElementById('tab-btn-register');
+
+      if (targetTab === 'login') {
+        loginForm.classList.remove('hidden');
+        loginForm.classList.add('flex');
+        registerForm.classList.add('hidden');
+        registerForm.classList.remove('flex');
+
+        btnLogin.className = "flex-1 py-2.5 px-4 rounded-lg font-label-md text-label-md font-semibold text-center transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center justify-center space-x-2 cursor-pointer";
+        btnLogin.setAttribute('aria-selected', 'true');
+
+        btnRegister.className = "flex-1 py-2.5 px-4 rounded-lg font-label-md text-label-md font-semibold text-center text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center space-x-2 cursor-pointer";
+        btnRegister.setAttribute('aria-selected', 'false');
+      } else {
+        registerForm.classList.remove('hidden');
+        registerForm.classList.add('flex');
+        loginForm.classList.add('hidden');
+        loginForm.classList.remove('flex');
+
+        btnRegister.className = "flex-1 py-2.5 px-4 rounded-lg font-label-md text-label-md font-semibold text-center transition-all bg-surface-container-lowest text-secondary shadow-sm flex items-center justify-center space-x-2 cursor-pointer";
+        btnRegister.setAttribute('aria-selected', 'true');
+
+        btnLogin.className = "flex-1 py-2.5 px-4 rounded-lg font-label-md text-label-md font-semibold text-center text-on-surface-variant hover:text-on-surface transition-all flex items-center justify-center space-x-2 cursor-pointer";
+        btnLogin.setAttribute('aria-selected', 'false');
+      }
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (input && icon) {
+        if (input.type === 'password') {
+          input.type = 'text';
+          icon.textContent = 'visibility_off';
+        } else {
+          input.type = 'password';
+          icon.textContent = 'visibility';
+        }
+      }
+    }
+  </script>
+</div></main></body></html>

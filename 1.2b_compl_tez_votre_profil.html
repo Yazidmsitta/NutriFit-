@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complétez votre profil — Smart NutriFit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gym-blue': '#0B5ED7',
+        'nutrition-green': '#16A34A',
+        'coach-purple': '#6D28D9',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'light-primary': '#0B5ED7',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F5F8FC',
+        'light-on-surface': '#0F172A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-secondary': '#4ADE80',
+        'dark-on-secondary': '#0F172A',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#0F172A',
+        'dark-surface': '#0B1120',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased flex items-center justify-center p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <main class="w-full max-w-2xl rounded-lg bg-light-surface-container border border-light-outline/60 p-8 shadow-sm">
+    <!-- Stepper -->
+    <div class="flex items-center justify-between mb-8">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-nutrition-green text-light-on-secondary flex items-center justify-center text-label-lg">1</span>
+        <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Mesures</span>
+      </div>
+      <div class="flex-1 h-0.5 bg-nutrition-green mx-3"></div>
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center text-label-lg">2</span>
+        <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Objectif</span>
+      </div>
+      <div class="flex-1 h-0.5 bg-light-outline mx-3"></div>
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-light-surface border border-light-outline text-light-on-surface-variant flex items-center justify-center text-label-lg">3</span>
+        <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface-variant">Besoins</span>
+      </div>
+    </div>
+
+    <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mb-2">Complétez votre profil</h1>
+    <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant mb-6">
+      Ces informations permettent de calculer vos besoins quotidiens en calories et macronutriments.
+    </p>
+
+    <!-- Step 1: Age, Taille, Poids -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="text-label-lg">Âge</span>
+        <input type="number" value="25" class="px-3.5 py-2.5 rounded-md border border-light-outline bg-light-surface-container text-body-md tabular-nums">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="text-label-lg">Taille (cm)</span>
+        <input type="number" value="172" class="px-3.5 py-2.5 rounded-md border border-light-outline bg-light-surface-container text-body-md tabular-nums">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span data-design-text-token="label-lg" class="text-label-lg">Poids (kg)</span>
+        <input type="number" value="68" class="px-3.5 py-2.5 rounded-md border border-light-outline bg-light-surface-container text-body-md tabular-nums">
+      </label>
+    </div>
+
+    <!-- Step 2: Objectif Selectable Cards -->
+    <p data-design-text-token="label-lg" class="text-label-lg text-light-on-surface mb-3">Votre objectif principal</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+      <button type="button" class="p-4 rounded-lg border-2 border-light-primary bg-light-primary/5 text-left flex items-center gap-3">
+        <i data-lucide="trending-down" class="w-5 h-5 text-light-primary shrink-0" aria-hidden="true"></i>
+        <div>
+          <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Perte de poids</p>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Déficit calorique modéré</p>
+        </div>
+      </button>
+      <button type="button" class="p-4 rounded-lg border border-light-outline bg-light-surface-container hover:border-light-primary text-left flex items-center gap-3">
+        <i data-lucide="dumbbell" class="w-5 h-5 text-light-on-surface-variant shrink-0" aria-hidden="true"></i>
+        <div>
+          <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Prise de masse</p>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Surplus protéiné</p>
+        </div>
+      </button>
+      <button type="button" class="p-4 rounded-lg border border-light-outline bg-light-surface-container hover:border-light-primary text-left flex items-center gap-3">
+        <i data-lucide="scale" class="w-5 h-5 text-light-on-surface-variant shrink-0" aria-hidden="true"></i>
+        <div>
+          <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Maintien</p>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Équilibre quotidien</p>
+        </div>
+      </button>
+      <button type="button" class="p-4 rounded-lg border border-light-outline bg-light-surface-container hover:border-light-primary text-left flex items-center gap-3">
+        <i data-lucide="heart-pulse" class="w-5 h-5 text-light-on-surface-variant shrink-0" aria-hidden="true"></i>
+        <div>
+          <p data-design-text-token="title-md" class="text-title-md text-light-on-surface">Remise en forme</p>
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Endurance &amp; vitalité</p>
+        </div>
+      </button>
+    </div>
+
+    <!-- Step 3: Computed Daily Needs -->
+    <div class="rounded-lg bg-light-surface border border-light-outline/60 p-5 mb-6">
+      <p data-design-text-token="label-lg" class="text-label-lg text-light-on-surface mb-3">Vos besoins quotidiens estimés</p>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-3 rounded-md bg-light-surface-container text-center">
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Calories</p>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-warning tabular-nums">1 950 kcal</p>
+        </div>
+        <div class="p-3 rounded-md bg-light-surface-container text-center">
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Protéines</p>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-nutrition-green tabular-nums">145 g</p>
+        </div>
+        <div class="p-3 rounded-md bg-light-surface-container text-center">
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Glucides</p>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-gym-blue tabular-nums">205 g</p>
+        </div>
+        <div class="p-3 rounded-md bg-light-surface-container text-center">
+          <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Lipides</p>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-coach-purple tabular-nums">60 g</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-end gap-3">
+      <a href="../dashboard/TableauDeBord.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-6 py-3 rounded-md bg-gradient-to-r from-nutrition-green to-gym-blue text-light-on-primary shadow-sm hover:opacity-90 transition-opacity">
+        <span data-design-text-token="label-lg" class="text-label-lg">Accéder à mon tableau de bord</span>
+      </a>
+    </div>
+  </main>
+
+
+</body></html>

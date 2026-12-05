@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.gitignore
+.env*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+Dockerfile
+.dockerignore
+README.md
+*.html
+*.png
+stitch_smart_nutrifit_design_system
+

@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bilan de séance — Smart NutriFit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gym-blue': '#0B5ED7',
+        'nutrition-green': '#16A34A',
+        'coach-purple': '#6D28D9',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'light-primary': '#0B5ED7',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F5F8FC',
+        'light-on-surface': '#0F172A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-secondary': '#4ADE80',
+        'dark-on-secondary': '#0F172A',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#0F172A',
+        'dark-surface': '#0B1120',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <main class="max-w-4xl mx-auto flex flex-col gap-6">
+    <header class="rounded-lg bg-gradient-to-r from-coach-purple to-gym-blue text-light-on-primary p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span class="text-label-sm opacity-90">Séance terminée · Aujourd&#39;hui</span>
+        <h1 class="font-headline text-headline-lg">Bravo ! Squats</h1>
+      </div>
+      <span class="px-4 py-2 rounded-full bg-light-surface-container/20 backdrop-blur-md font-headline text-title-lg tabular-nums">88% réussite</span>
+    </header>
+
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="rounded-lg bg-light-surface-container border border-light-outline/60 p-4"><p class="text-label-sm text-light-on-surface-variant">Durée</p><p class="font-headline text-headline-md tabular-nums">04:12</p></div>
+      <div class="rounded-lg bg-light-surface-container border border-light-outline/60 p-4"><p class="text-label-sm text-light-on-surface-variant">Répétitions totales</p><p class="font-headline text-headline-md tabular-nums">25</p></div>
+      <div class="rounded-lg bg-light-surface-container border border-light-outline/60 p-4"><p class="text-label-sm text-light-on-surface-variant">Répétitions valides</p><p class="font-headline text-headline-md text-nutrition-green tabular-nums">22</p></div>
+      <div class="rounded-lg bg-light-surface-container border border-light-outline/60 p-4"><p class="text-label-sm text-light-on-surface-variant">Taux de réussite</p><p class="font-headline text-headline-md text-coach-purple tabular-nums">88%</p></div>
+    </section>
+
+    <section class="rounded-lg bg-light-surface-container border border-light-outline/60 p-6 flex flex-col gap-4">
+      <h2 class="font-headline text-title-lg">Erreurs détectées</h2>
+      <div class="p-4 rounded-md bg-warning/10 border border-warning/30 flex items-start justify-between gap-4">
+        <div>
+          <p class="text-title-md text-light-on-surface">Genoux trop avancés</p>
+          <p class="text-body-md text-light-on-surface-variant">Poussez les hanches vers l&#39;arrière avant de fléchir les genoux.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-warning text-light-on-primary text-label-sm shrink-0">3 fois</span>
+      </div>
+    </section>
+
+    <div class="flex flex-wrap items-center justify-end gap-3">
+      <a href="../coach-live/CoachVirtuelSession.html" class="px-5 py-3 rounded-md border border-light-outline bg-light-surface-container text-label-lg">Refaire la séance</a>
+      <a href="../dashboard/TableauDeBord.html" class="px-5 py-3 rounded-md bg-coach-purple text-light-on-tertiary text-label-lg">Retour au tableau de bord</a>
+    </div>
+  </main>
+
+
+</body></html>

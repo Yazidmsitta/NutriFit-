@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — Smart NutriFit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gym-blue': '#0B5ED7',
+        'nutrition-green': '#16A34A',
+        'coach-purple': '#6D28D9',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'light-primary': '#0B5ED7',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F5F8FC',
+        'light-on-surface': '#0F172A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-secondary': '#4ADE80',
+        'dark-on-secondary': '#0F172A',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#0F172A',
+        'dark-surface': '#0B1120',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <aside class="hidden lg:flex flex-col w-64 min-h-[1024px] bg-light-surface-container border-r border-light-outline/60 p-5 justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-6">
+      <a href="../landing/Accueil.html" class="flex items-center gap-2.5 px-2">
+        <span class="w-8 h-8 rounded-md bg-gradient-to-br from-nutrition-green to-gym-blue flex items-center justify-center text-light-on-primary"><i data-lucide="activity" class="w-4 h-4"></i></span>
+        <span class="font-headline text-title-lg">Smart NutriFit</span>
+      </a>
+      <nav class="flex flex-col gap-1">
+        <a href="../dashboard/TableauDeBord.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-primary/10 text-light-primary"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span class="text-label-lg">Tableau de bord</span></a>
+        <a href="../gyms-list/SallesDeSport.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface"><i data-lucide="map-pin" class="w-5 h-5"></i><span class="text-label-lg">Salles</span></a>
+        <a href="../meal-analyze/AnalyseRepas.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface"><i data-lucide="camera" class="w-5 h-5"></i><span class="text-label-lg">Analyse repas</span></a>
+        <a href="../journal/JournalAlimentaire.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface"><i data-lucide="book-open" class="w-5 h-5"></i><span class="text-label-lg">Journal</span></a>
+        <a href="../coach-select/CoachVirtuelSelection.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface"><i data-lucide="scan-line" class="w-5 h-5"></i><span class="text-label-lg">Coach virtuel</span></a>
+        <a href="../admin/Administration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface"><i data-lucide="shield" class="w-5 h-5"></i><span class="text-label-lg">Administration</span></a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="flex-1 p-6 max-w-6xl mx-auto flex flex-col gap-6 pb-24">
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="font-headline text-headline-md">Bonjour, Salma 👋</h1>
+        <p class="text-body-md text-light-on-surface-variant">Objectif : Perte de poids · 1 950 kcal / jour</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="inline-flex p-1 rounded-md bg-light-surface-container border border-light-outline/60">
+          <button type="button" class="px-3 py-1.5 rounded-sm bg-light-primary text-light-on-primary text-label-sm">Semaine</button>
+          <button type="button" class="px-3 py-1.5 rounded-sm text-light-on-surface-variant text-label-sm">Mois</button>
+        </div>
+        <button type="button" aria-label="Notifications" class="relative p-2.5 rounded-md bg-light-surface-container border border-light-outline/60">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-lg bg-light-surface-container border border-light-outline/60 p-5 shadow-sm">
+        <p class="text-label-sm text-light-on-surface-variant">Calories du jour</p>
+        <p class="font-headline text-headline-md text-nutrition-green tabular-nums mt-1">1 420 kcal</p>
+      </div>
+      <div class="rounded-lg bg-light-surface-container border border-light-outline/60 p-5 shadow-sm">
+        <p class="text-label-sm text-light-on-surface-variant">Séances cette semaine</p>
+        <p class="font-headline text-headline-md text-coach-purple tabular-nums mt-1">4 séances</p>
+      </div>
+      <div class="rounded-lg bg-light-surface-container border border-light-outline/60 p-5 shadow-sm">
+        <p class="text-label-sm text-light-on-surface-variant">Répétitions validées</p>
+        <p class="font-headline text-headline-md text-gym-blue tabular-nums mt-1">186 reps</p>
+      </div>
+      <div class="rounded-lg bg-light-surface-container border border-light-outline/60 p-5 shadow-sm">
+        <p class="text-label-sm text-light-on-surface-variant">Objectif atteint</p>
+        <p class="font-headline text-headline-md text-warning tabular-nums mt-1">82%</p>
+      </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <a href="../meal-analyze/AnalyseRepas.html" class="p-4 rounded-lg bg-nutrition-green/10 border border-nutrition-green/30 flex items-center gap-3 text-nutrition-green hover:bg-nutrition-green/15">
+        <i data-lucide="camera" class="w-5 h-5"></i>
+        <span class="text-label-lg">Analyser un repas</span>
+      </a>
+      <a href="../coach-select/CoachVirtuelSelection.html" class="p-4 rounded-lg bg-coach-purple/10 border border-coach-purple/30 flex items-center gap-3 text-coach-purple hover:bg-coach-purple/15">
+        <i data-lucide="scan-line" class="w-5 h-5"></i>
+        <span class="text-label-lg">Lancer une séance</span>
+      </a>
+      <a href="../gyms-list/SallesDeSport.html" class="p-4 rounded-lg bg-gym-blue/10 border border-gym-blue/30 flex items-center gap-3 text-gym-blue hover:bg-gym-blue/15">
+        <i data-lucide="map-pin" class="w-5 h-5"></i>
+        <span class="text-label-lg">Trouver une salle</span>
+      </a>
+    </section>
+  </main>
+
+
+</body></html>
