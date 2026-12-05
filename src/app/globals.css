@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 28% 97.5%;
+    --foreground: 224 71% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 8%;
+
+    /* Brand primary: Electric Indigo/Blue */
+    --primary: 217 91% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Brand secondary: Vibrant Emerald */
+    --secondary: 152 76% 40%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Brand tertiary / Coach: Electric Purple/Violet */
+    --tertiary: 263 84% 58%;
+    --tertiary-foreground: 0 0% 100%;
+
+    --muted: 215 20% 93%;
+    --muted-foreground: 215 16% 46%;
+
+    --accent: 215 25% 94%;
+    --accent-foreground: 224 71% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 216 22% 89%;
+    --input: 216 22% 89%;
+    --ring: 217 91% 54%;
+
+    --radius: 0.875rem;
+
+    /* Semantic Feature Accents */
+    --accent-gym: 217 91% 54%;        /* Electric Blue */
+    --accent-nutrition: 152 76% 40%;  /* Vivid Emerald */
+    --accent-coach: 263 84% 58%;      /* Modern Violet */
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 210 30% 98%;
+
+    --card: 222 47% 8.5%;
+    --card-foreground: 210 30% 98%;
+
+    --popover: 222 47% 8.5%;
+    --popover-foreground: 210 30% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 224 71% 4%;
+
+    --secondary: 152 76% 46%;
+    --secondary-foreground: 224 71% 4%;
+
+    --tertiary: 263 84% 66%;
+    --tertiary-foreground: 224 71% 4%;
+
+    --muted: 220 30% 14%;
+    --muted-foreground: 215 20% 64%;
+
+    --accent: 220 30% 14%;
+    --accent-foreground: 210 30% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 28% 16%;
+    --input: 220 28% 16%;
+    --ring: 217 91% 60%;
+
+    --accent-gym: 217 91% 60%;
+    --accent-nutrition: 152 76% 46%;
+    --accent-coach: 263 84% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    letter-spacing: -0.011em;
+  }
+}
+
+/* Modern Gradient Utility Helpers */
+.brand-gradient {
+  background: linear-gradient(135deg, #10B981 0%, #0EA5E9 50%, #3B82F6 100%);
+}
+
+.brand-gradient-subtle {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(14, 165, 233, 0.08) 50%, rgba(59, 130, 246, 0.08) 100%);
+}
+
+.brand-gradient-text {
+  background: linear-gradient(135deg, #10B981 0%, #0EA5E9 45%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-glow {
+  box-shadow: 0 0 25px -4px rgba(16, 185, 129, 0.25), 0 0 50px -10px rgba(14, 165, 233, 0.2);
+}
+
+.brand-glow-primary {
+  box-shadow: 0 8px 24px -6px rgba(59, 130, 246, 0.35);
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Ambient Ambient Mesh Background for modern SaaS depth */
+.mesh-gradient-bg {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.07) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.04) 0px, transparent 50%);
+}
+
+.dark .mesh-gradient-bg {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.04) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.05) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.03) 0px, transparent 50%);
+}
+
+/* Custom refined scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.35);
+}

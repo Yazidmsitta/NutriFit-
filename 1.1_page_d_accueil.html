@@ -1,0 +1,336 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart NutriFit — Mangez mieux. Bougez mieux. Avec l&#39;IA.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gym-blue': '#0B5ED7',
+        'nutrition-green': '#16A34A',
+        'coach-purple': '#6D28D9',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'error': '#DC2626',
+        'light-primary': '#0B5ED7',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#15803D',
+        'light-on-secondary': '#FFFFFF',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F5F8FC',
+        'light-on-surface': '#0F172A',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#CBD5E1',
+        'dark-primary': '#60A5FA',
+        'dark-on-primary': '#0F172A',
+        'dark-secondary': '#4ADE80',
+        'dark-on-secondary': '#0F172A',
+        'dark-tertiary': '#A78BFA',
+        'dark-on-tertiary': '#0F172A',
+        'dark-surface': '#0B1120',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-outline': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Sticky Top Navbar -->
+  <header class="sticky top-0 z-50 bg-light-surface-container/80 backdrop-blur-md border-b border-light-outline/60">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-md bg-gradient-to-br from-nutrition-green to-gym-blue flex items-center justify-center text-light-on-primary shadow-sm">
+          <i data-lucide="activity" class="w-5 h-5" aria-hidden="true"></i>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Smart NutriFit</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8" aria-label="Navigation principale">
+        <a href="#fonctionnalites" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Fonctionnalités</a>
+        <a href="#comment-ca-marche" data-design-text-token="label-lg" class="text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors">Comment ça marche</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="../auth/ConnexionInscription.html" class="px-4 py-2 rounded-md border border-light-outline bg-light-surface-container text-light-on-surface hover:bg-light-surface transition-colors">
+          <span data-design-text-token="label-lg" class="text-label-lg">Se connecter</span>
+        </a>
+        <a href="../auth/ConnexionInscription.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-4 py-2 rounded-md bg-gradient-to-r from-nutrition-green to-gym-blue text-light-on-primary shadow-sm hover:opacity-90 transition-opacity">
+          <span data-design-text-token="label-lg" class="text-label-lg">Créer un compte</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="max-w-7xl mx-auto px-6 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline/60 shadow-sm">
+          <i data-lucide="sparkles" class="w-4 h-4 text-nutrition-green" aria-hidden="true"></i>
+          <span data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Plateforme santé &amp; fitness propulsée par l&#39;IA</span>
+        </div>
+
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+          Mangez mieux. Bougez mieux. Avec l&#39;IA.
+        </h1>
+
+        <p data-design-text-token="body-lg" class="text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+          Découvrez les meilleures salles de sport autour de vous, analysez vos repas en une photo et corrigez votre posture en temps réel grâce à notre coach virtuel.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="../auth/ConnexionInscription.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-gradient-to-r from-nutrition-green to-gym-blue text-light-on-primary shadow-sm hover:opacity-90 transition-opacity">
+            <span data-design-text-token="label-lg" class="text-label-lg">Commencer gratuitement</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+          <a href="#fonctionnalites" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-light-outline bg-light-surface-container text-light-on-surface hover:bg-light-surface transition-colors">
+            <i data-lucide="play-circle" class="w-4 h-4 text-gym-blue" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="text-label-lg">Découvrir les 3 piliers</span>
+          </a>
+        </div>
+
+        <!-- Privacy Note -->
+        <div class="flex items-center gap-2.5 pt-2 text-light-on-surface-variant">
+          <i data-lucide="shield-check" class="w-5 h-5 text-nutrition-green shrink-0" aria-hidden="true"></i>
+          <span data-design-text-token="body-md" class="text-body-md">Votre flux vidéo n&#39;est jamais enregistré — analyse locale sécurisée.</span>
+        </div>
+      </div>
+
+      <!-- Phone Mockup with Meal Detection -->
+      <div class="lg:col-span-6 flex justify-center">
+        <div class="relative w-full max-w-sm rounded-xl bg-light-surface-container border border-light-outline/80 p-4 shadow-lg">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Analyse IA · Déjeuner</span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-nutrition-green/10 text-nutrition-green">
+              <span data-design-text-token="label-sm" class="text-label-sm">640 kcal</span>
+            </span>
+          </div>
+
+          <div class="relative rounded-lg overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCcqaTbqzjeapjGPhxMfA9Z7XLMmiKt085x2pp95Vj3BiYrzLKUFFvToKuM11Wy7yzG-3CARKP7kwFsauVAISfqB4vA88wAUTklG3ke-s2PWuwdY_EHaN5V21eMrc-nE4oT-xMbh6blFV8Arzf0HzOipUEOnX8Ag8_3u7SWaLH72EhlTxIFKOGUcUNeq7KJFC14QrECDdLXFcBFKDzgkBsmnwE60v287f-MYM3HKtxapCFRQGpxRxupLyJJ" alt="Bol équilibré analysé par l&#39;IA" class="w-full h-64 object-cover">
+            <!-- Bounding Box 1: Poulet -->
+            <div class="absolute top-6 left-6 w-32 h-24 border-2 border-nutrition-green rounded-sm bg-nutrition-green/10">
+              <span class="inline-block px-2 py-0.5 bg-nutrition-green text-light-on-secondary rounded-br-sm text-label-sm">Poulet 96%</span>
+            </div>
+            <!-- Bounding Box 2: Riz -->
+            <div class="absolute bottom-6 right-6 w-28 h-20 border-2 border-gym-blue rounded-sm bg-gym-blue/10">
+              <span class="inline-block px-2 py-0.5 bg-gym-blue text-light-on-primary rounded-br-sm text-label-sm">Riz 93%</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 mt-4">
+            <div class="p-2.5 rounded-md bg-light-surface text-center">
+              <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Protéines</p>
+              <p data-design-text-token="title-md" class="text-title-md text-nutrition-green tabular-nums">48 g</p>
+            </div>
+            <div class="p-2.5 rounded-md bg-light-surface text-center">
+              <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Glucides</p>
+              <p data-design-text-token="title-md" class="text-title-md text-gym-blue tabular-nums">62 g</p>
+            </div>
+            <div class="p-2.5 rounded-md bg-light-surface text-center">
+              <p data-design-text-token="label-sm" class="text-label-sm text-light-on-surface-variant">Lipides</p>
+              <p data-design-text-token="title-md" class="text-title-md text-coach-purple tabular-nums">18 g</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Band -->
+    <section class="border-y border-light-outline/60 bg-light-surface-container">
+      <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-md bg-warning/10 text-warning flex items-center justify-center shrink-0">
+            <i data-lucide="flame" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Calories</p>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Suivi énergétique précis</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-md bg-nutrition-green/10 text-nutrition-green flex items-center justify-center shrink-0">
+            <i data-lucide="beef" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Protéines</p>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Récupération musculaire</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-md bg-gym-blue/10 text-gym-blue flex items-center justify-center shrink-0">
+            <i data-lucide="wheat" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Glucides</p>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Énergie durable</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-md bg-coach-purple/10 text-coach-purple flex items-center justify-center shrink-0">
+            <i data-lucide="droplet" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Lipides</p>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Équilibre hormonal</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pillars Feature Cards -->
+    <section id="fonctionnalites" class="max-w-7xl mx-auto px-6 py-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface mb-3">
+          Trois piliers pour transformer votre quotidien
+        </h2>
+        <p data-design-text-token="body-lg" class="text-body-lg text-light-on-surface-variant">
+          Une seule plateforme pour trouver votre salle, maîtriser votre nutrition et perfectionner vos mouvements.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container border border-light-outline/60 p-6 shadow-sm flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-md bg-gym-blue/10 text-gym-blue flex items-center justify-center">
+            <i data-lucide="map-pin" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Trouvez votre salle</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+            Comparez les salles de sport autour de vous par tarif en MAD, équipements, horaires d&#39;ouverture et avis vérifiés.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container border border-light-outline/60 p-6 shadow-sm flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-md bg-nutrition-green/10 text-nutrition-green flex items-center justify-center">
+            <i data-lucide="camera" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Analysez vos repas en photo</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+            Prenez votre assiette en photo : notre IA identifie les aliments, estime les portions et calcule vos macros instantanément.
+          </p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-lg bg-light-surface-container border border-light-outline/60 p-6 shadow-sm flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-md bg-coach-purple/10 text-coach-purple flex items-center justify-center">
+            <i data-lucide="scan-line" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Coach virtuel en temps réel</h3>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">
+            Comptez vos répétitions et recevez des corrections posturales en direct via votre caméra, sans aucun enregistrement vidéo.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comment ça marche -->
+    <section id="comment-ca-marche" class="bg-light-surface-container border-t border-light-outline/60 py-16">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-center mb-12">
+          Comment ça marche
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="flex flex-col items-center text-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-lg">1</div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Photographiez</h3>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Capturez votre repas ou activez votre caméra devant votre tapis d&#39;entraînement.</p>
+          </div>
+          <div class="flex flex-col items-center text-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-nutrition-green text-light-on-secondary flex items-center justify-center font-headline text-title-lg">2</div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">L&#39;IA analyse</h3>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Détection des aliments, estimation des macros ou suivi des 33 points clés du corps.</p>
+          </div>
+          <div class="flex flex-col items-center text-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-coach-purple text-light-on-tertiary flex items-center justify-center font-headline text-title-lg">3</div>
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Suivez vos progrès</h3>
+            <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Visualisez vos objectifs quotidiens et votre progression semaine après semaine.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-outline/60 bg-light-surface py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Smart NutriFit</span>
+        <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">· Projet EMSI</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#fonctionnalites" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant hover:text-light-on-surface">Fonctionnalités</a>
+        <a href="#comment-ca-marche" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant hover:text-light-on-surface">Comment ça marche</a>
+        <a href="mailto:contact@smartnutrifit.ma" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant hover:text-light-on-surface">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

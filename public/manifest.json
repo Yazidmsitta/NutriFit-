@@ -1,0 +1,17 @@
+{
+  "name": "Smart NutriFit",
+  "short_name": "NutriFit",
+  "description": "Plateforme Intelligente Santé, Nutrition & Fitness avec Coach Virtuel IA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8ff",
+  "theme_color": "#0043b1",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
+
