@@ -1,0 +1,46 @@
+# Python environments, caches and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local datasets, source videos and generated training output
+dataset/
+datasets/
+data/
+external_sources/
+training/artifacts/
+artifacts/**
+!artifacts/core_automatic_5ex_model/
+!artifacts/pullup_disambiguation_model/
+artifacts/core_automatic_5ex_model/**
+!artifacts/core_automatic_5ex_model/feature_scaler.pkl
+!artifacts/core_automatic_5ex_model/label_encoder.pkl
+!artifacts/core_automatic_5ex_model/training_report.json
+artifacts/pullup_disambiguation_model/**
+!artifacts/pullup_disambiguation_model/scaler.pkl
+!artifacts/pullup_disambiguation_model/label_encoder.pkl
+models/**
+!models/core_automatic_5ex_unknown.keras
+!models/pullup_disambiguation_specialist.keras
+*.mp4
+*.avi
+*.mov
+*.sqlite3
+*.log
+tmp/
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+serviceAccount*.json
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
