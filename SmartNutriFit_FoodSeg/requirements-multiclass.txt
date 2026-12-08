@@ -1,0 +1,4 @@
+# Additions for multiclass experiments; keep existing CUDA torch/torchvision.
+transformers==4.57.6
+safetensors==0.8.0
+timm==1.0.27

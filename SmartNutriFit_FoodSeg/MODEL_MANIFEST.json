@@ -1,0 +1,29 @@
+{
+  "checkpoints": [
+    {
+      "path": "SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/weights/best.pt",
+      "bytes": 7434740,
+      "sha256": "0a1b46ad73af4836f55ed646265799800742e3f3cba7a746be2967c584ecc96c",
+      "storage": "local-only; excluded from Git and Git LFS publication"
+    },
+    {
+      "path": "SmartNutriFit_FoodSeg/models/yolov8_foodseg/yolov8_foodseg103.pt",
+      "bytes": 7489863,
+      "sha256": "d748fe6fdc83f7c3f650587ec71b42fffabdd614c2fdc5e873363468c243c855",
+      "storage": "local-only; excluded from Git and Git LFS publication"
+    },
+    {
+      "path": "SmartNutriFit_FoodSeg/models/dish_vit_food101/pytorch_model.bin",
+      "bytes": 343584369,
+      "sha256": "33d6b7d44c0bb524fbb6f6d3b7d1f7c8d7c703b58882bf2a845355d9411f566d",
+      "storage": "local-only; excluded from Git and Git LFS publication"
+    },
+    {
+      "path": "FoodCNN-main/best_finetuned_combined_model.pth",
+      "bytes": 87568170,
+      "sha256": "afd8462c5908778d3d0d0bb96f59d3ea082adce17c35e62e46cd41d8df7d50ad",
+      "storage": "local-only; excluded from Git and Git LFS publication"
+    }
+  ],
+  "publication_policy": "Checkpoints are not distributed in this repository. Install separately from trusted, authorized sources."
+}

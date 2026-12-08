@@ -1,0 +1,24 @@
+{
+  "repo": "nateraw/food",
+  "revision": "8991abd49ea01ebf502aeda51d4f12a59c603e01",
+  "files": [
+    {
+      "name": "config.json",
+      "size": 5582,
+      "sha256": "cd32772fee89687d2408c6c98e2b3b61508e2272df4e22c723e7c9ec97380c51",
+      "published_sha256": null
+    },
+    {
+      "name": "preprocessor_config.json",
+      "size": 228,
+      "sha256": "af4eb4d79cf61b47010fc0bc9352ee967579c417423b4917188d809b7e048948",
+      "published_sha256": null
+    },
+    {
+      "name": "pytorch_model.bin",
+      "size": 343584369,
+      "sha256": "33d6b7d44c0bb524fbb6f6d3b7d1f7c8d7c703b58882bf2a845355d9411f566d",
+      "published_sha256": "33d6b7d44c0bb524fbb6f6d3b7d1f7c8d7c703b58882bf2a845355d9411f566d"
+    }
+  ]
+}
