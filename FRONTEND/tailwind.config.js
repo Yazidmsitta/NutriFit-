@@ -1,4 +1,41 @@
 /** @type {import('tailwindcss').Config} */
+
+// =====================================================================
+//  Style « Énergie » : encre + vert citron
+//  Les anciennes couleurs (bleu, violet, émeraude…) utilisées dans les pages
+//  sont redirigées vers ces deux palettes pour que tout le site reste cohérent.
+// =====================================================================
+
+// Encre : neutres froids, du fond clair au quasi-noir
+const ink = {
+  50: "#F4F5F7",
+  100: "#EEF0F3",
+  200: "#E4E6EB",
+  300: "#D5D9E0",
+  400: "#9AA1AD",
+  500: "#5B6270",
+  600: "#3A4250",
+  700: "#262C35",
+  800: "#1A1F27",
+  900: "#0E1116",
+  950: "#07090C",
+};
+
+// Citron : accent énergique (400 = couleur de marque #C6F432)
+const lime = {
+  50: "#F8FDE9",
+  100: "#EFFBC8",
+  200: "#E2F79B",
+  300: "#D4F56A",
+  400: "#C6F432",
+  500: "#9CCB12",
+  600: "#5E8A0B",
+  700: "#47690A",
+  800: "#38520D",
+  900: "#2E4310",
+  950: "#172504",
+};
+
 module.exports = {
   darkMode: ["class"],
   content: [
@@ -16,9 +53,25 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-inter)", "Inter", "sans-serif"],
+        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Space Grotesk", "var(--font-inter)", "sans-serif"],
       },
       colors: {
+        ink,
+        lime,
+        // Anciennes couleurs redirigées vers le style Énergie
+        emerald: lime,
+        green: lime,
+        teal: lime,
+        blue: ink,
+        sky: ink,
+        cyan: ink,
+        indigo: ink,
+        violet: ink,
+        purple: ink,
+        slate: ink,
+        gray: ink,
+
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -56,27 +109,29 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Feature Semantic Accents
+        // Accents par fonctionnalité, harmonisés
         gym: {
-          DEFAULT: "#0B5ED7",
-          light: "#E7F0FD",
-          dark: "#084298",
+          DEFAULT: ink[900],
+          light: ink[100],
+          dark: ink[950],
         },
         nutrition: {
-          DEFAULT: "#16A34A",
-          light: "#E8F8EE",
-          dark: "#0F7634",
+          DEFAULT: lime[600],
+          light: lime[100],
+          dark: lime[700],
         },
         coach: {
-          DEFAULT: "#6D28D9",
-          light: "#F3EDFD",
-          dark: "#4C1D95",
+          DEFAULT: ink[900],
+          light: lime[100],
+          dark: ink[950],
         },
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 4px)",
+        sm: "calc(var(--radius) - 8px)",
+        xl: "calc(var(--radius) + 2px)",
+        "2xl": "calc(var(--radius) + 6px)",
       },
     },
   },

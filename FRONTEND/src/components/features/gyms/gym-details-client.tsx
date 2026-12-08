@@ -75,7 +75,7 @@ export default function GymDetailsClient({ gymId }: { gymId: string }) {
       showToast({
         type: "success",
         title: "Avis publié !",
-        description: "Merci pour votre contribution à la communauté Smart NutriFit.",
+        description: "Merci pour votre contribution à la communauté NutriFit.",
       });
     },
     onError: () => {
@@ -345,7 +345,7 @@ export default function GymDetailsClient({ gymId }: { gymId: string }) {
           </a>
 
           <p className="text-center text-[11px] text-muted-foreground">
-            Accès instantané avec votre badge digital Smart NutriFit.
+            Accès instantané avec votre badge digital NutriFit.
           </p>
         </aside>
       </div>

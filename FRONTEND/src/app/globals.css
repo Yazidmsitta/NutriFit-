@@ -2,85 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =====================================================================
+   NutriFit · style « Énergie »
+   Encre #0E1116 · Citron #C6F432 · Fond #F4F5F7
+   Titres : Space Grotesk · Texte : Inter
+   ===================================================================== */
+
 @layer base {
   :root {
-    --background: 215 28% 97.5%;
-    --foreground: 224 71% 8%;
+    --background: 220 14% 96%;
+    --foreground: 216 22% 7%;
 
     --card: 0 0% 100%;
-    --card-foreground: 224 71% 8%;
+    --card-foreground: 216 22% 7%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71% 8%;
+    --popover-foreground: 216 22% 7%;
 
-    /* Brand primary: Electric Indigo/Blue */
-    --primary: 217 91% 54%;
+    /* Action principale : encre */
+    --primary: 216 22% 7%;
     --primary-foreground: 0 0% 100%;
 
-    /* Brand secondary: Vibrant Emerald */
-    --secondary: 152 76% 40%;
-    --secondary-foreground: 0 0% 100%;
+    /* Accent énergique : citron */
+    --secondary: 76 90% 58%;
+    --secondary-foreground: 216 22% 7%;
 
-    /* Brand tertiary / Coach: Electric Purple/Violet */
-    --tertiary: 263 84% 58%;
+    --tertiary: 82 86% 29%;
     --tertiary-foreground: 0 0% 100%;
 
-    --muted: 215 20% 93%;
-    --muted-foreground: 215 16% 46%;
+    --muted: 220 16% 94%;
+    --muted-foreground: 220 10% 40%;
 
-    --accent: 215 25% 94%;
-    --accent-foreground: 224 71% 10%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 216 22% 89%;
-    --input: 216 22% 89%;
-    --ring: 217 91% 54%;
-
-    --radius: 0.875rem;
-
-    /* Semantic Feature Accents */
-    --accent-gym: 217 91% 54%;        /* Electric Blue */
-    --accent-nutrition: 152 76% 40%;  /* Vivid Emerald */
-    --accent-coach: 263 84% 58%;      /* Modern Violet */
-  }
-
-  .dark {
-    --background: 224 71% 4%;
-    --foreground: 210 30% 98%;
-
-    --card: 222 47% 8.5%;
-    --card-foreground: 210 30% 98%;
-
-    --popover: 222 47% 8.5%;
-    --popover-foreground: 210 30% 98%;
-
-    --primary: 217 91% 60%;
-    --primary-foreground: 224 71% 4%;
-
-    --secondary: 152 76% 46%;
-    --secondary-foreground: 224 71% 4%;
-
-    --tertiary: 263 84% 66%;
-    --tertiary-foreground: 224 71% 4%;
-
-    --muted: 220 30% 14%;
-    --muted-foreground: 215 20% 64%;
-
-    --accent: 220 30% 14%;
-    --accent-foreground: 210 30% 98%;
+    --accent: 220 16% 94%;
+    --accent-foreground: 216 22% 7%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 28% 16%;
-    --input: 220 28% 16%;
-    --ring: 217 91% 60%;
+    --border: 222 14% 91%;
+    --input: 220 13% 86%;
+    --ring: 216 22% 7%;
 
-    --accent-gym: 217 91% 60%;
-    --accent-nutrition: 152 76% 46%;
-    --accent-coach: 263 84% 66%;
+    --radius: 1rem;
+
+    --lime: 76 90% 58%;
+  }
+
+  .dark {
+    --background: 216 30% 6%;
+    --foreground: 216 25% 94%;
+
+    --card: 214 24% 10%;
+    --card-foreground: 216 25% 94%;
+
+    --popover: 214 24% 10%;
+    --popover-foreground: 216 25% 94%;
+
+    --primary: 76 90% 58%;
+    --primary-foreground: 216 22% 7%;
+
+    --secondary: 76 90% 58%;
+    --secondary-foreground: 216 22% 7%;
+
+    --tertiary: 76 80% 62%;
+    --tertiary-foreground: 216 22% 7%;
+
+    --muted: 214 20% 15%;
+    --muted-foreground: 216 12% 66%;
+
+    --accent: 214 20% 15%;
+    --accent-foreground: 216 25% 94%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 18% 18%;
+    --input: 214 18% 22%;
+    --ring: 76 90% 58%;
   }
 }
 
@@ -91,64 +89,52 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "rlig" 1, "calt" 1;
-    letter-spacing: -0.011em;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-inter), sans-serif;
+    letter-spacing: -0.02em;
   }
 }
 
-/* Modern Gradient Utility Helpers */
+/* ---------------------------------------------------------------------
+   Anciennes classes utilitaires, redéfinies dans le nouveau style
+   (gardées pour que toutes les pages existantes suivent le thème)
+   --------------------------------------------------------------------- */
 .brand-gradient {
-  background: linear-gradient(135deg, #10B981 0%, #0EA5E9 50%, #3B82F6 100%);
+  background: #0e1116;
 }
 
 .brand-gradient-subtle {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(14, 165, 233, 0.08) 50%, rgba(59, 130, 246, 0.08) 100%);
+  background: hsl(var(--muted));
 }
 
 .brand-gradient-text {
-  background: linear-gradient(135deg, #10B981 0%, #0EA5E9 45%, #3B82F6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: hsl(var(--foreground));
 }
 
-.brand-glow {
-  box-shadow: 0 0 25px -4px rgba(16, 185, 129, 0.25), 0 0 50px -10px rgba(14, 165, 233, 0.2);
-}
-
+.brand-glow,
 .brand-glow-primary {
-  box-shadow: 0 8px 24px -6px rgba(59, 130, 246, 0.35);
+  box-shadow: none;
 }
 
-/* Glassmorphism Styles */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
 }
 
-.dark .glass-panel {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Ambient Ambient Mesh Background for modern SaaS depth */
 .mesh-gradient-bg {
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.06) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.07) 0px, transparent 50%),
-    radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.04) 0px, transparent 50%);
+  background-image: none;
 }
 
-.dark .mesh-gradient-bg {
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.04) 0px, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.05) 0px, transparent 50%),
-    radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.03) 0px, transparent 50%);
+/* Pastille « citron » réutilisable */
+.chip-lime {
+  background: #c6f432;
+  color: #0e1116;
 }
 
-/* Custom refined scrollbar */
+/* Barre de défilement discrète */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

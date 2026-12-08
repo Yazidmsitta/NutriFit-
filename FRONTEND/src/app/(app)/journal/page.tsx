@@ -227,7 +227,7 @@ export default function JournalPage() {
                 current={totalCalories}
                 target={targets.dailyCalories}
                 unit="kcal"
-                color={totalCalories > targets.dailyCalories ? "#EF4444" : "#16A34A"}
+                color={totalCalories > targets.dailyCalories ? "#EF4444" : "#9CCB12"}
                 size={140}
                 strokeWidth={12}
               />

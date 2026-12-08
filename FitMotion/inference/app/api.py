@@ -192,9 +192,9 @@ _penn_specialist: Optional[PennBenchPullSpecialist] = None
 if _penn_shadow_enabled:
     _project_root = Path(__file__).resolve().parents[2]
     _penn_specialist = PennBenchPullSpecialist(
-        model_path=Path(os.getenv("AI_PENN_MODEL_PATH", _project_root / "models" / "penn_bench_pull_specialist.keras")),
-        scaler_path=Path(os.getenv("AI_PENN_SCALER_PATH", _project_root / "artifacts" / "penn_bench_pull_specialist" / "scaler.pkl")),
-        encoder_path=Path(os.getenv("AI_PENN_LABEL_ENCODER_PATH", _project_root / "artifacts" / "penn_bench_pull_specialist" / "label_encoder.pkl")),
+        model_path=Path(os.getenv("AI_PENN_MODEL_PATH", _project_root / "models" / "pullup_disambiguation_specialist.keras")),
+        scaler_path=Path(os.getenv("AI_PENN_SCALER_PATH", _project_root / "artifacts" / "pullup_disambiguation_model" / "scaler.pkl")),
+        encoder_path=Path(os.getenv("AI_PENN_LABEL_ENCODER_PATH", _project_root / "artifacts" / "pullup_disambiguation_model" / "label_encoder.pkl")),
     )
 
 

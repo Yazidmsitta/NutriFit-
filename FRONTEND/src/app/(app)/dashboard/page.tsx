@@ -585,7 +585,7 @@ export default function DashboardPage() {
                   current={stats.todayProtein}
                   target={stats.proteinTarget}
                   unit="g"
-                  color="#16A34A"
+                  color="#9CCB12"
                   size={120}
                 />
                 <MacroRing
@@ -593,7 +593,7 @@ export default function DashboardPage() {
                   current={stats.todayCarbs}
                   target={stats.carbsTarget}
                   unit="g"
-                  color="#0B5ED7"
+                  color="#0E1116"
                   size={120}
                 />
                 <MacroRing
@@ -601,7 +601,7 @@ export default function DashboardPage() {
                   current={stats.todayFat}
                   target={stats.fatTarget}
                   unit="g"
-                  color="#6D28D9"
+                  color="#5B6270"
                   size={120}
                 />
               </div>
@@ -693,7 +693,7 @@ export default function DashboardPage() {
                   stats.recentSessions.map((session) => (
                     <Link
                       key={session.id}
-                      href={`/coach/summary/${session.id}`}
+                      href="/coach/history"
                       className="block"
                     >
                       <div className="flex items-center gap-3 p-3 rounded-xl bg-muted/30 hover:bg-muted/50 transition-colors">

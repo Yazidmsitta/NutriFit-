@@ -1,5 +1,5 @@
-import { apiClient, aiApiClient } from "@/lib/api";
-import { AuthResponse, Gym, MealLog, CoachSession, User, UserProfile } from "@/types";
+import { apiClient } from "@/lib/api";
+import { AuthResponse, Gym, User, UserProfile, UserRole } from "@/types";
 
 export interface RegisterPayload {
   email: string;
@@ -190,23 +190,3 @@ export const gymService = {
   },
 };
 
-export const nutritionService = {
-  getDailyMeals: async (date: string): Promise<MealLog[]> => {
-    const response = await apiClient.get<MealLog[]>("/nutrition/meals", { params: { date } });
-    return response.data;
-  },
-
-  analyzeMealImage: async (formData: FormData) => {
-    const response = await aiApiClient.post("/vision/analyze-meal", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
-    return response.data;
-  },
-};
-
-export const coachService = {
-  getSessions: async (): Promise<CoachSession[]> => {
-    const response = await apiClient.get<CoachSession[]>("/coach/sessions");
-    return response.data;
-  },
-};

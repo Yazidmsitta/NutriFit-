@@ -19,30 +19,28 @@ export function PageHeader({
   className,
 }: PageHeaderProps) {
   const badgeStyles = {
-    default: "bg-primary/10 text-primary border-primary/25",
-    gym: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/25",
-    nutrition:
-      "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25",
-    coach:
-      "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/25",
+    default: "bg-muted text-foreground",
+    gym: "bg-muted text-foreground",
+    nutrition: "bg-lime-400 text-ink-900",
+    coach: "bg-ink-900 text-lime-400 dark:bg-lime-400 dark:text-ink-900",
   };
 
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 pb-6 md:flex-row md:items-center md:justify-between border-b border-border/50",
+        "flex flex-col gap-4 pb-8 md:flex-row md:items-end md:justify-between",
         className
       )}
     >
       <div className="space-y-1.5">
         <div className="flex items-center gap-3 flex-wrap">
-          <h1 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {title}
           </h1>
           {badge && (
             <span
               className={cn(
-                "inline-flex items-center rounded-full border px-3 py-0.5 text-xs font-bold tracking-wide shadow-sm",
+                "inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold",
                 badgeStyles[badgeVariant]
               )}
             >
@@ -51,7 +49,7 @@ export function PageHeader({
           )}
         </div>
         {description && (
-          <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-3xl">
+          <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
             {description}
           </p>
         )}

@@ -108,7 +108,7 @@ export default function RegisterPage() {
           <div>
             <CardTitle className="text-2xl font-bold tracking-tight">Rejoignez-nous</CardTitle>
             <CardDescription className="text-sm mt-1">
-              Créez votre compte Smart NutriFit en quelques secondes
+              Créez votre compte NutriFit en quelques secondes
             </CardDescription>
           </div>
         </CardHeader>

@@ -59,7 +59,7 @@ export default function AdminLayout({
             <ShieldAlert className="h-5 w-5" />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-sm tracking-wide text-white">Smart NutriFit</span>
+            <span className="font-bold text-sm tracking-wide text-white">NutriFit</span>
             <span className="text-[11px] text-rose-400 font-semibold uppercase tracking-wider">
               Administration
             </span>

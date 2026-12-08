@@ -2,7 +2,7 @@ fastapi==0.115.6
 uvicorn[standard]==0.30.6
 pydantic==2.7.3
 opencv-python==4.9.0.80
-mediapipe==0.10.14
+mediapipe==0.10.21  # 0.10.14 n'est plus publiée ; 0.10.21 garde mp.solutions
 numpy==1.23.5
 tensorflow==2.16.1
 keras==3.3.3

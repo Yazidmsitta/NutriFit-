@@ -1,8 +1,6 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import AnalyzeMealPage from "../analyze/page";
-
-export default function NutritionScanPage() {
-  return <AnalyzeMealPage />;
+// Ancienne adresse : l'analyse de repas se trouve sur /nutrition/analyze
+export default function NutritionScanRedirect() {
+  redirect("/nutrition/analyze");
 }
-

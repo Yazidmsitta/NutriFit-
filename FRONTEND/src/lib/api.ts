@@ -50,21 +50,5 @@ apiClient.interceptors.response.use(
   }
 );
 
-/**
- * Dedicated client for FastAPI AI Services (e.g. food recognition, pose estimation models)
- */
-export const aiApiClient: AxiosInstance = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_AI_API_URL || "http://localhost:8000/api/ai",
-  timeout: 30000,
-});
-
-aiApiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
-  const token = authStorage.getToken();
-  if (token && config.headers) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
-
 export default apiClient;
 

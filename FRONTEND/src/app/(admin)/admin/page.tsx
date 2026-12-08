@@ -8,7 +8,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8 animate-in fade-in-50 duration-300">
       <PageHeader
-        title="Administration Smart NutriFit"
+        title="Administration NutriFit"
         description="Supervision globale des utilisateurs, des salles partenaires et de la passerelle IA."
         badge="Accès Restreint"
       />
@@ -46,7 +46,7 @@ export default function AdminDashboardPage() {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-slate-400">
-            Tous les services de l&apos;architecture Smart NutriFit fonctionnent de manière nominale.
+            Tous les services de l&apos;architecture NutriFit fonctionnent de manière nominale.
           </p>
         </CardContent>
       </Card>

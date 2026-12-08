@@ -1,73 +1,46 @@
 import React from "react";
 import Link from "next/link";
-import { Dumbbell, Utensils, Activity, LayoutDashboard, User, Sparkles, ArrowRight } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+
+const links = [
+  { href: "/coach", label: "Coach virtuel" },
+  { href: "/nutrition/analyze", label: "Analyse de repas" },
+  { href: "/gyms", label: "Salles de sport" },
+];
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/50 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)]">
-      <div className="container flex h-16 items-center justify-between">
-        <div className="flex items-center gap-6 md:gap-10">
-          <Link
-            href="/"
-            className="flex items-center space-x-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-xl p-1 transition-transform hover:scale-[1.02]"
-            aria-label="Smart NutriFit Accueil"
-          >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl brand-gradient text-white shadow-md shadow-emerald-500/20">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <span className="font-extrabold inline-block text-lg brand-gradient-text tracking-tight">
-              Smart NutriFit
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+        <div className="flex items-center gap-8">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="NutriFit, accueil">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime-400 font-display text-lg font-bold text-ink-900">
+              N
             </span>
+            <span className="font-display text-lg font-bold">NutriFit</span>
           </Link>
-
-          <nav className="hidden md:flex items-center gap-1 text-sm font-semibold" aria-label="Navigation principale">
-            <Link
-              href="/gyms"
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-blue-500 hover:bg-blue-500/10 transition-colors focus-visible:ring-2 focus-visible:ring-ring rounded-lg px-3 py-1.5"
-            >
-              <Dumbbell className="h-4 w-4" />
-              Salles de sport
-            </Link>
-            <Link
-              href="/nutrition"
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-emerald-500 hover:bg-emerald-500/10 transition-colors focus-visible:ring-2 focus-visible:ring-ring rounded-lg px-3 py-1.5"
-            >
-              <Utensils className="h-4 w-4" />
-              Nutrition & Repas
-            </Link>
-            <Link
-              href="/coach"
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-purple-500 hover:bg-purple-500/10 transition-colors focus-visible:ring-2 focus-visible:ring-ring rounded-lg px-3 py-1.5"
-            >
-              <Activity className="h-4 w-4" />
-              Coach Virtuel
-            </Link>
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors focus-visible:ring-2 focus-visible:ring-ring rounded-lg px-3 py-1.5"
-            >
-              <LayoutDashboard className="h-4 w-4" />
-              Tableau de bord
-            </Link>
+          <nav className="hidden items-center gap-1 text-sm font-medium md:flex" aria-label="Navigation principale">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="whitespace-nowrap rounded-full px-3 py-2 text-muted-foreground hover:bg-muted hover:text-foreground"
+              >
+                {l.label}
+              </Link>
+            ))}
           </nav>
         </div>
-
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Link
-            href="/login"
-            className="flex items-center gap-1.5 text-sm font-semibold px-4 py-2 rounded-xl border border-border/80 bg-card/60 hover:bg-muted transition-colors focus-visible:ring-2 focus-visible:ring-ring shadow-sm"
-          >
-            <User className="h-4 w-4" />
-            <span>Connexion</span>
+          <Link href="/login" className="hidden h-10 items-center rounded-full px-4 text-sm font-semibold hover:bg-muted sm:inline-flex">
+            Se connecter
           </Link>
           <Link
             href="/register"
-            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-xl brand-gradient text-white shadow-md shadow-emerald-500/20 hover:opacity-95 hover:shadow-lg transition-all focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-10 items-center whitespace-nowrap rounded-full bg-ink-900 px-5 text-sm font-semibold text-white hover:bg-ink-700 dark:bg-lime-400 dark:text-ink-900"
           >
-            <span>S&apos;inscrire</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            Créer un compte
           </Link>
         </div>
       </div>

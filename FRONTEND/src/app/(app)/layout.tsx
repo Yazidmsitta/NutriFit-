@@ -6,13 +6,12 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Dumbbell,
-  Utensils,
+  ScanLine,
   BookOpen,
   Activity,
   User,
   ShieldAlert,
   LogOut,
-  Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,133 +19,89 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 interface NavItem {
   label: string;
+  short: string;
   href: string;
   icon: React.ComponentType<{ className?: string }>;
-  accentColor?: string;
   badge?: string;
   adminOnly?: boolean;
 }
 
 const navItems: NavItem[] = [
-  {
-    label: "Tableau de bord",
-    href: "/dashboard",
-    icon: LayoutDashboard,
-  },
-  {
-    label: "Salles",
-    href: "/gyms",
-    icon: Dumbbell,
-    accentColor: "group-hover:text-blue-500 text-blue-500",
-  },
-  {
-    label: "Analyse repas",
-    href: "/nutrition/scan",
-    icon: Utensils,
-    accentColor: "group-hover:text-emerald-500 text-emerald-500",
-    badge: "IA",
-  },
-  {
-    label: "Journal",
-    href: "/nutrition/journal",
-    icon: BookOpen,
-  },
-  {
-    label: "Coach virtuel",
-    href: "/coach",
-    icon: Activity,
-    accentColor: "group-hover:text-purple-500 text-purple-500",
-    badge: "Live",
-  },
-  {
-    label: "Profil",
-    href: "/profile",
-    icon: User,
-  },
-  {
-    label: "Administration",
-    href: "/admin",
-    icon: ShieldAlert,
-    adminOnly: true,
-  },
+  { label: "Tableau de bord", short: "Accueil", href: "/dashboard", icon: LayoutDashboard },
+  { label: "Coach virtuel", short: "Coach", href: "/coach", icon: Activity, badge: "IA" },
+  { label: "Analyse de repas", short: "Repas", href: "/nutrition/analyze", icon: ScanLine, badge: "IA" },
+  { label: "Journal", short: "Journal", href: "/journal", icon: BookOpen },
+  { label: "Salles de sport", short: "Salles", href: "/gyms", icon: Dumbbell },
+  { label: "Profil", short: "Profil", href: "/profile", icon: User },
+  { label: "Administration", short: "Admin", href: "/admin", icon: ShieldAlert, adminOnly: true },
 ];
+
+function Logo({ compact = false }: { compact?: boolean }) {
+  return (
+    <Link
+      href="/dashboard"
+      className="flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+    >
+      <span
+        className={cn(
+          "flex items-center justify-center rounded-[10px] bg-lime-400 font-display font-bold text-ink-900",
+          compact ? "h-8 w-8 text-sm" : "h-9 w-9"
+        )}
+      >
+        N
+      </span>
+      <span className={cn("font-display font-bold tracking-tight", compact ? "text-lg" : "text-xl")}>
+        NutriFit
+      </span>
+    </Link>
+  );
+}
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const isAdmin = user?.role === "ADMIN";
-
-  // Filter items based on user role
   const visibleNavItems = navItems.filter((item) => !item.adminOnly || isAdmin);
 
+  const isActive = (href: string) =>
+    pathname === href || (href !== "/dashboard" && pathname?.startsWith(href));
+
   return (
-    <div className="flex min-h-screen bg-background mesh-gradient-bg text-foreground">
-      {/* ======================================================== */}
-      {/* 1. DESKTOP SIDEBAR (Left - Hidden on mobile)             */}
-      {/* ======================================================== */}
+    <div className="flex min-h-screen bg-background text-foreground">
+      {/* Barre latérale (ordinateur) */}
       <aside
-        className="hidden md:flex flex-col w-64 border-r border-border/60 bg-card/75 backdrop-blur-xl fixed inset-y-0 z-40 shadow-[4px_0_24px_-4px_rgba(0,0,0,0.02)]"
+        className="fixed inset-y-0 z-40 hidden w-60 flex-col border-r border-border bg-card md:flex"
         aria-label="Barre latérale de navigation"
       >
-        {/* Brand Header */}
-        <div className="h-20 flex items-center px-6 border-b border-border/50 gap-3">
-          <Link
-            href="/dashboard"
-            className="flex items-center gap-3 focus-visible:ring-2 focus-visible:ring-ring rounded-xl p-1 transition-transform hover:scale-[1.02]"
-          >
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl brand-gradient text-white shadow-md shadow-emerald-500/20">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-lg brand-gradient-text leading-none tracking-tight">
-                Smart NutriFit
-              </span>
-              <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest mt-1">
-                Plateforme Santé & IA
-              </span>
-            </div>
-          </Link>
+        <div className="flex h-20 items-center px-6">
+          <Logo />
         </div>
 
-        {/* Navigation Links */}
-        <nav className="flex-1 px-3 py-6 space-y-1.5 overflow-y-auto">
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-2" aria-label="Navigation principale">
           {visibleNavItems.map((item) => {
             const Icon = item.icon;
-            const isActive =
-              pathname === item.href ||
-              (item.href !== "/dashboard" && pathname?.startsWith(item.href));
-
+            const active = isActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isActive
-                    ? "bg-gradient-to-r from-emerald-500/15 via-blue-500/10 to-transparent text-primary shadow-sm border-l-4 border-emerald-500"
-                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground hover:translate-x-0.5"
+                  "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  active
+                    ? "bg-ink-900 text-white dark:bg-lime-400 dark:text-ink-900"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
-                aria-current={isActive ? "page" : undefined}
               >
-                <div className="flex items-center gap-3">
-                  <Icon
-                    className={cn(
-                      "h-5 w-5 transition-transform duration-200 group-hover:scale-110",
-                      isActive
-                        ? "text-primary"
-                        : cn("text-muted-foreground", item.accentColor)
-                    )}
-                  />
-                  <span>{item.label}</span>
-                </div>
-
+                <span className="flex items-center gap-3">
+                  <Icon className="h-[18px] w-[18px]" />
+                  {item.label}
+                </span>
                 {item.badge && (
                   <span
                     className={cn(
-                      "text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider",
-                      isActive
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary transition-colors"
+                      "rounded-full px-2 py-0.5 text-[10px] font-bold",
+                      active ? "bg-lime-400 text-ink-900 dark:bg-ink-900 dark:text-lime-400" : "bg-muted text-muted-foreground"
                     )}
                   >
                     {item.badge}
@@ -157,36 +112,29 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        {/* User Profile & Theme toggle at bottom */}
-        <div className="p-4 border-t border-border/50 space-y-3 bg-muted/20">
-          <div className="flex items-center justify-between px-2">
-            <span className="text-xs text-muted-foreground font-semibold">Mode sombre</span>
+        <div className="space-y-3 border-t border-border p-4">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-xs font-medium text-muted-foreground">Mode sombre</span>
             <ThemeToggle />
           </div>
-
-          <div className="flex items-center justify-between p-2 rounded-xl bg-card border border-border/60 shadow-sm">
+          <div className="flex items-center justify-between rounded-xl bg-muted p-2">
             <div className="flex items-center gap-3 overflow-hidden">
-              <div className="relative">
-                <div className="h-9 w-9 rounded-full brand-gradient text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
-                  {(user?.firstName?.[0] || user?.name?.[0] || "U").toUpperCase()}
-                </div>
-                <div className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-emerald-500 border-2 border-card" />
-              </div>
-              <div className="flex flex-col truncate">
-                <span className="text-xs font-bold truncate text-foreground">
-                  {user ? `${user.firstName || user.name || "Athlète"}` : "Utilisateur"}
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink-900 text-sm font-bold text-lime-400">
+                {(user?.firstName?.[0] || user?.name?.[0] || "U").toUpperCase()}
+              </span>
+              <span className="flex flex-col truncate">
+                <span className="truncate text-sm font-semibold">
+                  {user ? user.firstName || user.name || "Athlète" : "Utilisateur"}
                 </span>
-                <span className="text-[10px] font-medium text-muted-foreground truncate uppercase tracking-wider">
-                  {user?.role || "MEMBRE"}
+                <span className="truncate text-xs text-muted-foreground">
+                  {user?.role === "ADMIN" ? "Administrateur" : "Membre"}
                 </span>
-              </div>
+              </span>
             </div>
-
             <button
               onClick={() => logout()}
               type="button"
-              className="p-2 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-ring"
-              title="Déconnexion"
+              className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-card hover:text-destructive focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Se déconnecter"
             >
               <LogOut className="h-4 w-4" />
@@ -195,55 +143,42 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* ======================================================== */}
-      {/* 2. MAIN CONTENT AREA (Offset by sidebar width on desktop)*/}
-      {/* ======================================================== */}
-      <div className="flex-1 flex flex-col md:pl-64 min-w-0 pb-20 md:pb-8">
-        {/* Mobile Header */}
-        <header className="md:hidden flex h-16 items-center justify-between px-4 border-b border-border/60 bg-card/80 backdrop-blur-xl sticky top-0 z-30 shadow-sm">
-          <Link href="/dashboard" className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl brand-gradient text-white shadow-sm">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <span className="font-extrabold text-base brand-gradient-text">Smart NutriFit</span>
-          </Link>
+      {/* Contenu */}
+      <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-10 md:pl-60">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-card px-4 md:hidden">
+          <Logo compact />
           <ThemeToggle />
         </header>
-
-        {/* Page Inner Content */}
-        <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl w-full mx-auto animate-in fade-in-50 duration-200">
-          {children}
-        </main>
+        <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 md:p-10">{children}</main>
       </div>
 
-      {/* ======================================================== */}
-      {/* 3. MOBILE BOTTOM TAB BAR (Hidden on desktop)             */}
-      {/* ======================================================== */}
+      {/* Barre d'onglets (mobile) */}
       <nav
-        className="md:hidden fixed bottom-0 inset-x-0 z-50 h-16 border-t border-border/60 bg-card/90 backdrop-blur-xl flex items-center justify-around px-2 shadow-xl"
-        aria-label="Navigation mobile principale"
+        className="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-around border-t border-border bg-card px-1 md:hidden"
+        aria-label="Navigation mobile"
       >
         {visibleNavItems.slice(0, 5).map((item) => {
           const Icon = item.icon;
-          const isActive =
-            pathname === item.href ||
-            (item.href !== "/dashboard" && pathname?.startsWith(item.href));
-
+          const active = isActive(item.href);
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={active ? "page" : undefined}
               className={cn(
-                "relative flex flex-col items-center justify-center w-full h-full py-1 text-[10px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                "flex h-full w-full flex-col items-center justify-center gap-1 text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                active ? "text-foreground" : "text-muted-foreground"
               )}
-              aria-current={isActive ? "page" : undefined}
             >
-              {isActive && (
-                <span className="absolute top-0 h-1 w-8 rounded-full brand-gradient" />
-              )}
-              <Icon className={cn("h-5 w-5 mb-0.5 transition-transform", isActive && "scale-110 text-primary")} />
-              <span className="truncate max-w-[64px]">{item.label}</span>
+              <span
+                className={cn(
+                  "flex h-7 w-12 items-center justify-center rounded-full",
+                  active && "bg-lime-400 text-ink-900"
+                )}
+              >
+                <Icon className="h-[18px] w-[18px]" />
+              </span>
+              {item.short}
             </Link>
           );
         })}

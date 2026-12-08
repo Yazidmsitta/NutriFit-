@@ -19,7 +19,7 @@ export function MacroRing({
   unit = "g",
   size = 110,
   strokeWidth = 10,
-  color = "#16A34A",
+  color = "#C6F432",
   className,
 }: MacroRingProps) {
   const radius = (size - strokeWidth) / 2;
@@ -45,7 +45,7 @@ export function MacroRing({
             r={radius}
             stroke="currentColor"
             strokeWidth={strokeWidth}
-            className="text-muted/40"
+            className="text-muted"
             fill="transparent"
           />
           {/* Progress circle */}
@@ -65,7 +65,7 @@ export function MacroRing({
 
         {/* Center label */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-base font-bold text-foreground">
+          <span className="font-display text-base font-bold text-foreground">
             {current}
             <span className="text-xs font-normal text-muted-foreground">{unit}</span>
           </span>
@@ -73,7 +73,7 @@ export function MacroRing({
         </div>
       </div>
 
-      <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+      <span className="text-xs font-medium text-muted-foreground">
         {label}
       </span>
     </div>

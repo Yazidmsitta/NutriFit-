@@ -46,7 +46,7 @@ router = APIRouter(prefix="/api/llm", tags=["llm"])
 
 
 DO_ENDPOINT = os.getenv("DO_AGENT_ENDPOINT", "https://api.mistral.ai/v1").rstrip("/")
-DO_KEY = os.getenv("DO_AGENT_KEY", "tollNPitZiMXcXkAvcqT2JVwgsndXnH7")
+DO_KEY = os.getenv("DO_AGENT_KEY", "")
 DO_MODEL = os.getenv("DO_AGENT_MODEL", "pixtral-12b")
 LLM_TIMEOUT_S = float(os.getenv("AI_LLM_TIMEOUT_S", "30"))
 

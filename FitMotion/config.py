@@ -30,13 +30,13 @@ DATASET_WINDOWS_DIR: Path = DATASET_DIR / "windows"
 DATASET_REPORTS_DIR: Path = DATASET_DIR / "reports"
 
 MODEL_PATH: Path = Path(
-    os.getenv("AI_MODEL_PATH", str(MODELS_DIR / "exercise_classifier_22ex.keras"))
+    os.getenv("AI_MODEL_PATH", str(MODELS_DIR / "core_automatic_5ex_unknown.keras"))
 )
 SCALER_PATH: Path = Path(
-    os.getenv("AI_SCALER_PATH", str(ARTIFACTS_DIR / "feature_scaler_angles.pkl"))
+    os.getenv("AI_SCALER_PATH", str(ARTIFACTS_DIR / "core_automatic_5ex_model" / "feature_scaler.pkl"))
 )
 LABEL_ENCODER_PATH: Path = Path(
-    os.getenv("AI_LABEL_ENCODER_PATH", str(ARTIFACTS_DIR / "label_encoder.pkl"))
+    os.getenv("AI_LABEL_ENCODER_PATH", str(ARTIFACTS_DIR / "core_automatic_5ex_model" / "label_encoder.pkl"))
 )
 TRAINING_METADATA_PATH: Path = ARTIFACTS_DIR / "training_metadata.json"
 CLASS_WEIGHTS_PATH: Path = ARTIFACTS_DIR / "class_weights.json"
@@ -77,7 +77,7 @@ def _resolve_cors_origins() -> Tuple[str, ...]:
 class Settings:
     app_name: str = "FitMotion Exercise Recognition API"
     api_prefix: str = "/api"
-    model_version: str = os.getenv("AI_MODEL_VERSION", "22ex_bilstm_v1")
+    model_version: str = os.getenv("AI_MODEL_VERSION", "core_auto_5ex_pullup_disambiguated_v1")
 
     model_path: Path = MODEL_PATH
     scaler_path: Path = SCALER_PATH

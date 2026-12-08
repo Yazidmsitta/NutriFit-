@@ -1,0 +1,5 @@
+# API JSON utilisée par le frontend NutriFit (smartnutrifit/api.py)
+# À installer en plus de requirements-runtime.txt et de torch/torchvision.
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9

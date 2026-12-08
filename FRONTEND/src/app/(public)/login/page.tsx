@@ -64,7 +64,7 @@ function LoginForm() {
       showToast({
         type: "success",
         title: "Connexion réussie",
-        description: "Ravi de vous revoir sur Smart NutriFit !",
+        description: "Ravi de vous revoir sur NutriFit !",
       });
       router.push(redirectPath);
       router.refresh();
@@ -91,7 +91,7 @@ function LoginForm() {
         <div>
           <CardTitle className="text-2xl font-bold tracking-tight">Bienvenue</CardTitle>
           <CardDescription className="text-sm mt-1">
-            Connectez-vous à votre espace personnel Smart NutriFit
+            Connectez-vous à votre espace personnel NutriFit
           </CardDescription>
         </div>
       </CardHeader>

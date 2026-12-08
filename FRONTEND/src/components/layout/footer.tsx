@@ -1,17 +1,17 @@
 import React from "react";
 import Link from "next/link";
-import { Sparkles, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
 
 export function Footer() {
   return (
     <footer className="border-t border-border/40 py-10 bg-card/40">
-      <div className="container grid gap-8 md:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 grid gap-8 md:grid-cols-4">
         <div className="space-y-3 md:col-span-2">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg brand-gradient text-white">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <span className="font-bold text-lg text-foreground">Smart NutriFit</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-lime-400 font-display font-bold text-ink-900">
+              N
+            </span>
+            <span className="font-display text-lg font-bold text-foreground">NutriFit</span>
           </div>
           <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
             La solution tout-en-un connectant intelligence artificielle, coaching posture en direct,
@@ -28,7 +28,7 @@ export function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/nutrition" className="hover:text-foreground transition-colors">
+              <Link href="/nutrition/analyze" className="hover:text-foreground transition-colors">
                 Analyse de repas & Macros
               </Link>
             </li>
@@ -66,7 +66,7 @@ export function Footer() {
       </div>
 
       <div className="container mt-8 pt-6 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-        <p>© {new Date().getFullYear()} Smart NutriFit. Tous droits réservés.</p>
+        <p>© {new Date().getFullYear()} NutriFit. Tous droits réservés.</p>
         <p className="flex items-center gap-1">
           Développé avec <Heart className="h-3.5 w-3.5 text-rose-500 fill-rose-500" /> pour votre santé
         </p>

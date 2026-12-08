@@ -296,7 +296,7 @@ export default function ProfilePage() {
               current={profile?.dailyProtein || 140}
               target={profile?.dailyProtein || 140}
               unit="g"
-              color="#16A34A"
+              color="#9CCB12"
               size={120}
             />
             <MacroRing
@@ -304,7 +304,7 @@ export default function ProfilePage() {
               current={profile?.dailyCarbs || 200}
               target={profile?.dailyCarbs || 200}
               unit="g"
-              color="#0B5ED7"
+              color="#0E1116"
               size={120}
             />
             <MacroRing
@@ -312,7 +312,7 @@ export default function ProfilePage() {
               current={profile?.dailyFat || 65}
               target={profile?.dailyFat || 65}
               unit="g"
-              color="#6D28D9"
+              color="#5B6270"
               size={120}
             />
           </div>
@@ -468,7 +468,7 @@ export default function ProfilePage() {
       <ConfirmDialog
         isOpen={isLogoutDialogOpen}
         title="Se déconnecter"
-        description="Êtes-vous certain de vouloir vous déconnecter de votre compte Smart NutriFit ?"
+        description="Êtes-vous certain de vouloir vous déconnecter de votre compte NutriFit ?"
         confirmLabel="Se déconnecter"
         cancelLabel="Annuler"
         variant="destructive"

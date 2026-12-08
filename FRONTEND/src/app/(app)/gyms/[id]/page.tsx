@@ -13,12 +13,12 @@ export async function generateMetadata({ params }: GymPageProps): Promise<Metada
   try {
     const gym = await gymsApiService.getGymById(params.id);
     return {
-      title: `${gym.name} — Smart NutriFit`,
+      title: `${gym.name} — NutriFit`,
       description: `${gym.name} à ${gym.city}. ${gym.address}. Équipements, avis et réservation d'abonnement.`,
     };
   } catch (e) {
     return {
-      title: "Salle de sport — Smart NutriFit",
+      title: "Salle de sport — NutriFit",
     };
   }
 }

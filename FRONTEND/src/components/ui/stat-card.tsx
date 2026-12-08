@@ -27,38 +27,24 @@ export function StatCard({
   className,
 }: StatCardProps) {
   const accentStyles = {
-    default: {
-      iconBg: "bg-primary/10 text-primary border-primary/20 shadow-sm",
-      borderTop: "from-primary/40 to-transparent",
-    },
-    gym: {
-      iconBg: "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20 shadow-sm",
-      borderTop: "from-blue-500/40 to-transparent",
-    },
-    nutrition: {
-      iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20 shadow-sm",
-      borderTop: "from-emerald-500/40 to-transparent",
-    },
-    coach: {
-      iconBg: "bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20 shadow-sm",
-      borderTop: "from-purple-500/40 to-transparent",
-    },
+    default: { iconBg: "bg-muted text-foreground", borderTop: "" },
+    gym: { iconBg: "bg-muted text-foreground", borderTop: "" },
+    nutrition: { iconBg: "bg-lime-400 text-ink-900", borderTop: "" },
+    coach: { iconBg: "bg-ink-900 text-lime-400 dark:bg-lime-400 dark:text-ink-900", borderTop: "" },
   };
 
   const currentAccent = accentStyles[accent] || accentStyles.default;
 
   return (
-    <Card className={cn("relative overflow-hidden group hover:-translate-y-0.5 transition-all duration-200", className)}>
-      {/* Subtle top accent gradient line */}
-      <div className={cn("absolute top-0 inset-x-0 h-1 bg-gradient-to-r opacity-70 group-hover:opacity-100 transition-opacity", currentAccent.borderTop)} />
+    <Card className={cn("relative overflow-hidden", className)}>
 
       <CardContent className="p-6">
         <div className="flex items-center justify-between pb-3">
-          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{title}</p>
+          <p className="text-sm font-medium text-muted-foreground">{title}</p>
           {Icon && (
             <div
               className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105",
+                "flex h-10 w-10 items-center justify-center rounded-xl",
                 currentAccent.iconBg
               )}
             >
@@ -68,7 +54,7 @@ export function StatCard({
         </div>
         
         <div className="flex flex-col gap-1.5">
-          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground tabular-nums">
+          <div className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-foreground tabular-nums">
             {value}
           </div>
           
