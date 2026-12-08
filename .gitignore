@@ -1,63 +1,17 @@
-# Dependencies
-/node_modules
-/.pnp
-.pnp.js
-.yarn/cache
+# =====================================================================
+#  NutriFit : fichiers à ne jamais mettre dans git
+#  Organisation : BACKEND/ · FRONTEND/ · FitMotion/ · DETECTION_REPAS/
+# =====================================================================
 
-# Testing
-/coverage
-
-# Next.js
-/.next/
-/out/
-
-# Production
-/build
-
-# Misc
+# ---------- Commun ----------
 .DS_Store
-*.pem
-
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# Local env files
-.env*.local
-
-# Vercel
-.vercel
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
-
-# PWA service workers generated in public
-public/sw.js
-public/workbox-*.js
-public/sw.js.map
-public/workbox-*.js.map
-
-# Environments and generated files
-**/.venv/
-**/venv/
-**/__pycache__/
-**/*.py[cod]
-**/.pytest_cache/
-**/.mypy_cache/
-**/.ruff_cache/
-**/.ipynb_checkpoints/
-**/*.egg-info/
-**/.cache/
+**/desktop.ini
+**/Thumbs.db
 **/*.log
 **/*.tmp
 **/*.bak
-**/*.sqlite*
-**/desktop.ini
-**/Thumbs.db
-# Credentials and machine-specific configuration
+
+# Secrets et configuration propre à la machine
 **/.env
 **/.env.*
 !**/.env.example
@@ -69,31 +23,69 @@ public/workbox-*.js.map
 **/*.key
 **/*.p12
 **/*.pfx
-SmartNutriFit_FoodSeg/config/Ultralytics/
-# Private analyses, annotations, photos and bulky datasets
-SmartNutriFit_FoodSeg/results/
-SmartNutriFit_FoodSeg/annotation_work*/
-SmartNutriFit_FoodSeg/datasets/
-SmartNutriFit_FoodSeg/images/*
-!SmartNutriFit_FoodSeg/images/README.md
-SmartNutriFit_FoodSeg/.local_test_data/
-SmartNutriFit_FoodSeg/backup*/
-SmartNutriFit_FoodSeg/reliability_backup*/
-SmartNutriFit_FoodSeg/runs/
-SmartNutriFit_FoodSeg/training_foodseg/vendor/
-SmartNutriFit_FoodSeg/training_foodseg/foodseg103*/
-SmartNutriFit_FoodSeg/training_foodseg/downloads/
-SmartNutriFit_FoodSeg/training_foodseg/experiments/
-SmartNutriFit_FoodSeg/training_foodseg/runs/*
-!SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/
-SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/*
-!SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/weights/
-SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/weights/*
-FoodCNN-main/datasets/
-FoodCNN-main/results/
-publication_review/
 
-# Model binaries are always local-only, including checkpoints previously prepared for LFS.
+# ---------- FRONTEND (Next.js) ----------
+FRONTEND/node_modules/
+FRONTEND/.pnp
+FRONTEND/.pnp.js
+FRONTEND/.yarn/cache
+FRONTEND/coverage/
+FRONTEND/.next/
+FRONTEND/out/
+FRONTEND/build/
+FRONTEND/.vercel
+FRONTEND/next-env.d.ts
+**/*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+# Service workers PWA générés
+FRONTEND/public/sw.js
+FRONTEND/public/sw.js.map
+FRONTEND/public/workbox-*.js
+FRONTEND/public/workbox-*.js.map
+
+# ---------- Python (FitMotion, DETECTION_REPAS) ----------
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.ipynb_checkpoints/
+**/*.egg-info/
+**/.cache/
+**/*.sqlite*
+
+# ---------- DETECTION_REPAS ----------
+DETECTION_REPAS/SmartNutriFit_FoodSeg/config/Ultralytics/
+# Analyses privées, annotations, photos et gros jeux de données
+DETECTION_REPAS/SmartNutriFit_FoodSeg/results/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/annotation_work*/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/datasets/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/images/*
+!DETECTION_REPAS/SmartNutriFit_FoodSeg/images/README.md
+DETECTION_REPAS/SmartNutriFit_FoodSeg/.local_test_data/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/backup*/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/reliability_backup*/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/runs/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/vendor/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/foodseg103*/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/downloads/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/experiments/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/runs/*
+!DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/*
+!DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/weights/
+DETECTION_REPAS/SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/weights/*
+DETECTION_REPAS/FoodCNN-main/datasets/
+DETECTION_REPAS/FoodCNN-main/results/
+DETECTION_REPAS/publication_review/
+
+# Modèles PyTorch / ONNX : toujours locaux, jamais dans git (à copier à la main)
+# (les modèles .keras de FitMotion, eux, restent suivis par git)
 **/*.pt
 **/*.pth
 **/*.pth.tar
