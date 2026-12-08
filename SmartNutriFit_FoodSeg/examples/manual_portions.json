@@ -1,0 +1,18 @@
+{
+  "status": "portion_review_pending",
+  "description": "Exemple de saisie manuelle, sans poids mesuré, sans annotation humaine validée et sans prédiction IA. Les choix sont modifiables.",
+  "portions": [
+    {
+      "id": "manual-rice",
+      "name": "rice"
+    },
+    {
+      "id": "manual-broccoli",
+      "name": "broccoli"
+    },
+    {
+      "id": "manual-chicken",
+      "name": "chicken"
+    }
+  ]
+}
