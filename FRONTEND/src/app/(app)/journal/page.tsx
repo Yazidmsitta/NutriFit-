@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useChartColors } from "@/lib/chart-colors";
 import Link from "next/link";
 import Image from "next/image";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -63,11 +64,12 @@ function formatDateFriendly(date: Date): string {
 const mealTypeLabels: Record<string, { label: string; time: string; color: string }> = {
   BREAKFAST: { label: "Petit-déjeuner", time: "08h00", color: "text-amber-500 bg-amber-500/10 border-amber-500/20" },
   LUNCH: { label: "Déjeuner", time: "12h45", color: "text-nutrition bg-nutrition/10 border-nutrition/20" },
-  SNACK: { label: "Collation", time: "16h30", color: "text-purple-600 bg-purple-600/10 border-purple-600/20" },
+  SNACK: { label: "Collation", time: "16h30", color: "text-ink-600 bg-ink-600/10 border-ink-600/20 dark:text-ink-300 dark:bg-ink-300/10 dark:border-ink-300/20" },
   DINNER: { label: "Dîner", time: "19h45", color: "text-gym bg-gym/10 border-gym/20" },
 };
 
 export default function JournalPage() {
+  const chart = useChartColors();
   const queryClient = useQueryClient();
   const { showToast } = useToast();
 
@@ -227,7 +229,7 @@ export default function JournalPage() {
                 current={totalCalories}
                 target={targets.dailyCalories}
                 unit="kcal"
-                color={totalCalories > targets.dailyCalories ? "#EF4444" : "#9CCB12"}
+                color={totalCalories > targets.dailyCalories ? chart.danger : chart.lime}
                 size={140}
                 strokeWidth={12}
               />

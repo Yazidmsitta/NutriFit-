@@ -111,19 +111,19 @@ module.exports = {
         },
         // Accents par fonctionnalité, harmonisés
         gym: {
-          DEFAULT: ink[900],
-          light: ink[100],
-          dark: ink[950],
+          DEFAULT: "hsl(var(--gym) / <alpha-value>)",
+          light: "hsl(var(--gym-light) / <alpha-value>)",
+          dark: "hsl(var(--gym-dark) / <alpha-value>)",
         },
         nutrition: {
-          DEFAULT: lime[600],
-          light: lime[100],
-          dark: lime[700],
+          DEFAULT: "hsl(var(--nutrition) / <alpha-value>)",
+          light: "hsl(var(--nutrition-light) / <alpha-value>)",
+          dark: "hsl(var(--nutrition-dark) / <alpha-value>)",
         },
         coach: {
-          DEFAULT: ink[900],
-          light: lime[100],
-          dark: ink[950],
+          DEFAULT: "hsl(var(--gym) / <alpha-value>)",
+          light: "hsl(var(--nutrition-light) / <alpha-value>)",
+          dark: "hsl(var(--gym-dark) / <alpha-value>)",
         },
       },
       borderRadius: {

@@ -326,7 +326,7 @@ export default function CoachPage() {
 
       <section className="flex flex-col gap-5 lg:flex-row">
         {/* Caméra */}
-        <div className="relative min-h-[360px] flex-1 overflow-hidden rounded-3xl bg-ink-900 lg:min-h-[560px]">
+        <div className="relative min-h-[360px] flex-1 overflow-hidden rounded-3xl surface-ink lg:min-h-[560px]">
           <video
             ref={videoRef}
             muted
@@ -426,7 +426,7 @@ export default function CoachPage() {
 
         {/* Panneau latéral */}
         <aside className="flex w-full flex-col gap-4 lg:w-80">
-          <div className="rounded-3xl bg-ink-900 p-6 text-white">
+          <div className="rounded-3xl surface-ink p-6">
             <p className="text-sm text-ink-300">
               Répétitions · série {metrics?.current_set ?? 1} / {metrics?.sets ?? sets}
             </p>

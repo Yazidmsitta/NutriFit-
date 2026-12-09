@@ -46,6 +46,14 @@
     --radius: 1rem;
 
     --lime: 76 90% 58%;
+  
+    /* Accents par fonctionnalité (barres, pastilles) */
+    --gym: 216 22% 7%;
+    --gym-light: 220 14% 92%;
+    --gym-dark: 216 30% 4%;
+    --nutrition: 82 85% 29%;
+    --nutrition-light: 76 85% 90%;
+    --nutrition-dark: 82 83% 23%;
   }
 
   .dark {
@@ -79,6 +87,13 @@
     --border: 214 18% 18%;
     --input: 214 18% 22%;
     --ring: 76 90% 58%;
+  
+    --gym: 216 20% 88%;
+    --gym-light: 214 20% 16%;
+    --gym-dark: 216 25% 96%;
+    --nutrition: 76 90% 58%;
+    --nutrition-light: 76 45% 14%;
+    --nutrition-dark: 76 90% 70%;
   }
 }
 
@@ -152,3 +167,31 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(var(--muted-foreground) / 0.35);
 }
+
+/* ------------------------------------------------------------------
+   Blocs et boutons « encre »
+   Clair : fond encre, texte blanc.
+   Sombre : un fond encre se confondrait avec la page, donc
+   - les blocs deviennent une surface en relief avec un contour ;
+   - les boutons passent en citron (action principale).
+   ------------------------------------------------------------------ */
+@layer components {
+  .surface-ink {
+    @apply bg-ink-900 text-white;
+  }
+  .dark .surface-ink {
+    background-color: hsl(214 24% 12%);
+    box-shadow: inset 0 0 0 1px hsl(var(--border));
+  }
+
+  .btn-ink {
+    @apply bg-ink-900 text-white hover:bg-ink-700;
+  }
+  .dark .btn-ink {
+    @apply bg-lime-400 text-ink-900 hover:bg-lime-300;
+  }
+}
+
+/* Contrôles natifs (listes déroulantes, barres de défilement, champs) assortis au thème */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { macroColor, tooltipStyle, useChartColors } from "@/lib/chart-colors";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   Flame,
@@ -174,6 +175,7 @@ function NotificationBell() {
 
 // ─── Main Dashboard ──────────────────────────────────────────────
 export default function DashboardPage() {
+  const chart = useChartColors();
   const { user } = useAuth();
   const [period, setPeriod] = useState<"week" | "month">("week");
 
@@ -332,20 +334,15 @@ export default function DashboardPage() {
                     />
                     <XAxis
                       dataKey="day"
-                      tick={{ fontSize: 12 }}
+                      tick={{ fontSize: 12, fill: chart.axis }}
                       className="fill-muted-foreground"
                     />
                     <YAxis
-                      tick={{ fontSize: 12 }}
+                      tick={{ fontSize: 12, fill: chart.axis }}
                       className="fill-muted-foreground"
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "hsl(var(--card))",
-                        borderColor: "hsl(var(--border))",
-                        borderRadius: "0.75rem",
-                        fontSize: "0.8rem",
-                      }}
+                      contentStyle={tooltipStyle}
                       formatter={(value: number, name: string) => [
                         `${value} kcal`,
                         name === "consumed" ? "Consommées" : "Objectif",
@@ -358,14 +355,14 @@ export default function DashboardPage() {
                     />
                     <Bar
                       dataKey="consumed"
-                      fill="hsl(142, 76%, 36%)"
+                      fill={chart.lime}
                       radius={[6, 6, 0, 0]}
                       maxBarSize={40}
                     />
                     <Line
                       type="monotone"
                       dataKey="target"
-                      stroke="hsl(var(--destructive))"
+                      stroke={chart.danger}
                       strokeWidth={2}
                       strokeDasharray="6 4"
                       dot={false}
@@ -401,16 +398,11 @@ export default function DashboardPage() {
                         stroke="none"
                       >
                         {stats.macrosBreakdown.map((entry, index) => (
-                          <Cell key={index} fill={entry.color} />
+                          <Cell key={index} fill={macroColor(chart, entry.name)} />
                         ))}
                       </Pie>
                       <Tooltip
-                        contentStyle={{
-                          backgroundColor: "hsl(var(--card))",
-                          borderColor: "hsl(var(--border))",
-                          borderRadius: "0.75rem",
-                          fontSize: "0.8rem",
-                        }}
+                        contentStyle={tooltipStyle}
                         formatter={(value: number, name: string) => [
                           `${value}g`,
                           name,
@@ -423,7 +415,7 @@ export default function DashboardPage() {
                       <div key={i} className="flex items-center gap-1.5">
                         <div
                           className="h-2.5 w-2.5 rounded-full"
-                          style={{ backgroundColor: m.color }}
+                          style={{ backgroundColor: macroColor(chart, m.name) }}
                         />
                         <span className="text-xs text-muted-foreground font-medium">
                           {m.name} {m.value}g
@@ -465,12 +457,12 @@ export default function DashboardPage() {
                       >
                         <stop
                           offset="5%"
-                          stopColor="hsl(216, 90%, 45%)"
+                          stopColor={chart.ink}
                           stopOpacity={0.3}
                         />
                         <stop
                           offset="95%"
-                          stopColor="hsl(216, 90%, 45%)"
+                          stopColor={chart.ink}
                           stopOpacity={0}
                         />
                       </linearGradient>
@@ -481,21 +473,16 @@ export default function DashboardPage() {
                     />
                     <XAxis
                       dataKey="week"
-                      tick={{ fontSize: 12 }}
+                      tick={{ fontSize: 12, fill: chart.axis }}
                       className="fill-muted-foreground"
                     />
                     <YAxis
-                      tick={{ fontSize: 12 }}
+                      tick={{ fontSize: 12, fill: chart.axis }}
                       className="fill-muted-foreground"
                       allowDecimals={false}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "hsl(var(--card))",
-                        borderColor: "hsl(var(--border))",
-                        borderRadius: "0.75rem",
-                        fontSize: "0.8rem",
-                      }}
+                      contentStyle={tooltipStyle}
                       formatter={(value: number) => [
                         `${value} séance${value > 1 ? "s" : ""}`,
                         "Séances",
@@ -504,10 +491,10 @@ export default function DashboardPage() {
                     <Area
                       type="monotone"
                       dataKey="sessions"
-                      stroke="hsl(216, 90%, 45%)"
+                      stroke={chart.ink}
                       strokeWidth={2.5}
                       fill="url(#sessionsGrad)"
-                      dot={{ r: 4, fill: "hsl(216, 90%, 45%)" }}
+                      dot={{ r: 4, fill: chart.ink }}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -531,30 +518,25 @@ export default function DashboardPage() {
                     <PolarGrid className="stroke-border" />
                     <PolarAngleAxis
                       dataKey="name"
-                      tick={{ fontSize: 11 }}
+                      tick={{ fontSize: 11, fill: chart.axis }}
                       className="fill-muted-foreground"
                     />
                     <PolarRadiusAxis
                       angle={30}
                       domain={[0, 100]}
-                      tick={{ fontSize: 10 }}
+                      tick={{ fontSize: 10, fill: chart.axis }}
                       className="fill-muted-foreground"
                     />
                     <Radar
                       name="Précision"
                       dataKey="accuracy"
-                      stroke="hsl(262, 83%, 50%)"
-                      fill="hsl(262, 83%, 50%)"
+                      stroke={chart.lime}
+                      fill={chart.lime}
                       fillOpacity={0.2}
                       strokeWidth={2}
                     />
                     <Tooltip
-                      contentStyle={{
-                        backgroundColor: "hsl(var(--card))",
-                        borderColor: "hsl(var(--border))",
-                        borderRadius: "0.75rem",
-                        fontSize: "0.8rem",
-                      }}
+                      contentStyle={tooltipStyle}
                       formatter={(value: number) => [`${value}%`, "Précision"]}
                     />
                   </RadarChart>
@@ -577,7 +559,7 @@ export default function DashboardPage() {
                   current={stats.todayCalories}
                   target={stats.caloriesTarget}
                   unit="kcal"
-                  color="#F59E0B"
+                  color={chart.amber}
                   size={120}
                 />
                 <MacroRing
@@ -585,7 +567,7 @@ export default function DashboardPage() {
                   current={stats.todayProtein}
                   target={stats.proteinTarget}
                   unit="g"
-                  color="#9CCB12"
+                  color={chart.lime}
                   size={120}
                 />
                 <MacroRing
@@ -593,7 +575,7 @@ export default function DashboardPage() {
                   current={stats.todayCarbs}
                   target={stats.carbsTarget}
                   unit="g"
-                  color="#0E1116"
+                  color={chart.ink}
                   size={120}
                 />
                 <MacroRing
@@ -601,7 +583,7 @@ export default function DashboardPage() {
                   current={stats.todayFat}
                   target={stats.fatTarget}
                   unit="g"
-                  color="#5B6270"
+                  color={chart.slate}
                   size={120}
                 />
               </div>

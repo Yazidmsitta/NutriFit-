@@ -24,7 +24,7 @@ export default function HomePage() {
           </Link>
           <Link
             href="/register"
-            className="inline-flex h-10 items-center rounded-full bg-ink-900 px-5 text-sm font-semibold text-white hover:bg-ink-700"
+            className="inline-flex h-10 items-center rounded-full btn-ink px-5 text-sm font-semibold"
           >
             Créer un compte
           </Link>
@@ -49,7 +49,7 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/register"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-ink-900 px-6 text-sm font-semibold text-white hover:bg-ink-700"
+              className="inline-flex h-12 items-center gap-2 rounded-full btn-ink px-6 text-sm font-semibold"
             >
               Commencer gratuitement <ArrowRight className="h-4 w-4" />
             </Link>
@@ -63,7 +63,7 @@ export default function HomePage() {
         </div>
 
         {/* Carte de démonstration */}
-        <div className="relative overflow-hidden rounded-[2rem] bg-ink-900 p-6 text-white sm:p-8">
+        <div className="relative overflow-hidden rounded-[2rem] surface-ink p-6 sm:p-8">
           <div className="flex items-center justify-between">
             <span className="rounded-full bg-white/10 px-3 py-1 text-xs">Séance en cours</span>
             <span className="text-sm tabular-nums text-ink-300">12:48</span>
@@ -175,7 +175,7 @@ function Pillar({
     <Link
       href={href}
       className={`group flex flex-col gap-4 rounded-3xl p-6 transition-transform hover:-translate-y-0.5 ${
-        dark ? "bg-ink-900 text-white" : lime ? "bg-lime-400 text-ink-900" : "border border-border bg-card"
+        dark ? "surface-ink" : lime ? "bg-lime-400 text-ink-900" : "border border-border bg-card"
       }`}
     >
       <span

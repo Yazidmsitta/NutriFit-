@@ -357,7 +357,7 @@ export default function AnalyzeMealPage() {
         <section className="flex flex-col gap-5 lg:flex-row">
           {/* Image */}
           <div className="flex flex-col gap-3 lg:w-[42%]">
-            <div className="overflow-hidden rounded-3xl bg-ink-900">
+            <div className="overflow-hidden rounded-3xl surface-ink">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`${mealDetectionService.previewUrl(analysis)}?v=${previewVersion}`}
@@ -506,13 +506,13 @@ function PortionRow({
             )}
           </p>
           <div className="mt-1 flex flex-wrap gap-1.5 text-xs">
-            {portion?.needs_review && <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-900">À vérifier</span>}
+            {portion?.needs_review && <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-900 dark:bg-amber-500/15 dark:text-amber-300">À vérifier</span>}
             {draft.manual && <span className="rounded-full bg-muted px-2 py-0.5">Ajouté à la main</span>}
             {portion?.weight_source === "estimated" || portion?.weight_source === "foodcnn_area_share" ? (
               <span className="rounded-full bg-muted px-2 py-0.5">Poids estimé par l&apos;IA</span>
             ) : null}
-            {portion?.status === "missing_weight" && <span className="rounded-full bg-red-100 px-2 py-0.5 text-red-800">Poids manquant</span>}
-            {portion?.status === "missing_reference" && <span className="rounded-full bg-red-100 px-2 py-0.5 text-red-800">Aliment Ciqual à choisir</span>}
+            {portion?.status === "missing_weight" && <span className="rounded-full bg-red-100 px-2 py-0.5 text-red-800 dark:bg-red-500/15 dark:text-red-300">Poids manquant</span>}
+            {portion?.status === "missing_reference" && <span className="rounded-full bg-red-100 px-2 py-0.5 text-red-800 dark:bg-red-500/15 dark:text-red-300">Aliment Ciqual à choisir</span>}
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -538,7 +538,7 @@ function PortionRow({
               onClick={() => pickClass(alt.class_id)}
               className={cn(
                 "rounded-full border px-2.5 py-1",
-                draft.class_id === alt.class_id ? "border-ink-900 bg-ink-900 text-white" : "border-input hover:bg-muted"
+                draft.class_id === alt.class_id ? "border-ink-900 bg-ink-900 text-white dark:border-lime-400 dark:bg-lime-400 dark:text-ink-900" : "border-input hover:bg-muted"
               )}
             >
               {alt.name_fr} · {Math.round(alt.score * 100)} %
@@ -762,7 +762,7 @@ function TotalsBar({ totals, stale, children }: { totals: Nutrients | null; stal
     ["Lipides", totals?.fat_g, "g"],
   ];
   return (
-    <div className="flex flex-col gap-4 rounded-3xl bg-ink-900 p-5 text-white sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-4 rounded-3xl surface-ink p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className={cn("grid grid-cols-4 gap-4 transition-opacity", stale && "opacity-50")}>
         {items.map(([label, value, unit]) => (
           <div key={label}>
@@ -782,8 +782,8 @@ function TotalsBar({ totals, stale, children }: { totals: Nutrients | null; stal
 function StatusBadge({ status }: { status: Analysis["status"] }) {
   const map = {
     complete: ["Calcul complet", "bg-lime-400 text-ink-900"],
-    partial: ["Calcul partiel", "bg-amber-100 text-amber-900"],
-    uncertain: ["À vérifier", "bg-amber-100 text-amber-900"],
+    partial: ["Calcul partiel", "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300"],
+    uncertain: ["À vérifier", "bg-amber-100 text-amber-900 dark:bg-amber-500/15 dark:text-amber-300"],
   } as const;
   const [label, style] = map[status] ?? map.uncertain;
   return <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", style)}>{label}</span>;

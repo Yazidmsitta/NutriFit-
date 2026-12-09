@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { useChartColors } from "@/lib/chart-colors";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -93,6 +94,7 @@ const goalsList = [
 ];
 
 export default function ProfilePage() {
+  const chart = useChartColors();
   const router = useRouter();
   const { user, updateProfile, logout } = useAuth();
   const { showToast } = useToast();
@@ -288,7 +290,7 @@ export default function ProfilePage() {
               current={profile?.dailyCalories || 2000}
               target={profile?.dailyCalories || 2000}
               unit="kcal"
-              color="#F59E0B"
+              color={chart.amber}
               size={120}
             />
             <MacroRing
@@ -296,7 +298,7 @@ export default function ProfilePage() {
               current={profile?.dailyProtein || 140}
               target={profile?.dailyProtein || 140}
               unit="g"
-              color="#9CCB12"
+              color={chart.lime}
               size={120}
             />
             <MacroRing
@@ -304,7 +306,7 @@ export default function ProfilePage() {
               current={profile?.dailyCarbs || 200}
               target={profile?.dailyCarbs || 200}
               unit="g"
-              color="#0E1116"
+              color={chart.ink}
               size={120}
             />
             <MacroRing
@@ -312,7 +314,7 @@ export default function ProfilePage() {
               current={profile?.dailyFat || 65}
               target={profile?.dailyFat || 65}
               unit="g"
-              color="#5B6270"
+              color={chart.slate}
               size={120}
             />
           </div>

@@ -44,7 +44,7 @@ export default function CoachHistoryPage() {
             <h2 className="font-display text-xl font-bold">Aucune séance pour l&apos;instant</h2>
             <p className="mt-1 text-sm text-muted-foreground">Lancez votre première séance : vos résultats apparaîtront ici.</p>
           </div>
-          <Link href="/coach" className="inline-flex h-11 items-center rounded-full bg-ink-900 px-5 text-sm font-semibold text-white hover:bg-ink-700">
+          <Link href="/coach" className="inline-flex h-11 items-center rounded-full btn-ink px-5 text-sm font-semibold">
             Démarrer une séance
           </Link>
         </div>
