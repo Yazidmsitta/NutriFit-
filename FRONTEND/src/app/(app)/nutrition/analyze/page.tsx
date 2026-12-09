@@ -236,7 +236,7 @@ export default function AnalyzeMealPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <header className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Analyse de repas</h1>
@@ -247,7 +247,7 @@ export default function AnalyzeMealPage() {
             enregistrez dans le journal.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-2">
           <div className="inline-flex rounded-full border border-border bg-card p-1" role="tablist">
             {(
               [
@@ -274,7 +274,7 @@ export default function AnalyzeMealPage() {
             href={mealDetectionService.markerUrl()}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-11 items-center rounded-full border border-input bg-card px-4 text-sm font-semibold hover:bg-muted"
+            className="inline-flex h-[46px] items-center rounded-full border border-border bg-card px-4 text-sm font-semibold hover:bg-muted"
           >
             <Printer className="mr-2 h-4 w-4" />
             Marqueur ArUco

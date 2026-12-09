@@ -119,7 +119,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           </div>
           <div className="flex items-center justify-between rounded-xl bg-muted p-2">
             <div className="flex items-center gap-3 overflow-hidden">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink-900 text-sm font-bold text-lime-400">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink-900 text-sm font-bold text-lime-400 dark:bg-lime-400 dark:text-ink-900">
                 {(user?.firstName?.[0] || user?.name?.[0] || "U").toUpperCase()}
               </span>
               <span className="flex flex-col truncate">
@@ -147,7 +147,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-10 md:pl-60">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-card px-4 md:hidden">
           <Logo compact />
-          <ThemeToggle />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <Link
+              href="/profile"
+              className="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-ink-900 text-sm font-bold text-lime-400 dark:bg-lime-400 dark:text-ink-900"
+              aria-label="Mon profil"
+            >
+              {(user?.firstName?.[0] || user?.name?.[0] || "U").toUpperCase()}
+            </Link>
+          </div>
         </header>
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 md:p-10">{children}</main>
       </div>

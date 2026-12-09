@@ -10,34 +10,24 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { LocateFixed } from "lucide-react";
 
-// Résolution des icônes Leaflet manquantes dans Next.js Webpack
-const defaultIcon = L.icon({
-  iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
-  iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41],
-});
+// Repères aux couleurs de la marque (dessinés en HTML, aucune image externe)
+function pin(fill: string, dot: string, size: number) {
+  return L.divIcon({
+    className: "",
+    html: `<span style="display:block;width:${size}px;height:${size}px;border-radius:9999px 9999px 9999px 0;transform:rotate(-45deg);background:${fill};border:2px solid #fff;box-shadow:0 4px 12px rgba(14,17,22,.35)"><span style="position:absolute;inset:0;margin:auto;width:${size / 3}px;height:${size / 3}px;border-radius:9999px;background:${dot}"></span></span>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size],
+    popupAnchor: [0, -size],
+  });
+}
 
-// Icône personnalisée pour le marqueur sélectionné ou en surbrillance
-const selectedIcon = L.icon({
-  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [30, 48],
-  iconAnchor: [15, 48],
-  popupAnchor: [1, -40],
-  shadowSize: [48, 48],
-});
-
-// Icône de géolocalisation utilisateur
-const userIcon = L.icon({
-  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
+const defaultIcon = pin("#0E1116", "#C6F432", 30);
+const selectedIcon = pin("#C6F432", "#0E1116", 38);
+const userIcon = L.divIcon({
+  className: "",
+  html: '<span style="display:block;width:18px;height:18px;border-radius:9999px;background:#C6F432;border:3px solid #0E1116;box-shadow:0 0 0 6px rgba(198,244,50,.35)"></span>',
+  iconSize: [18, 18],
+  iconAnchor: [9, 9],
 });
 
 interface ChangeViewProps {
@@ -66,6 +56,7 @@ export default function GymsMap({
   onSelectGym,
   userLocation,
 }: GymsMapProps) {
+
   // Coordonnées par défaut : Paris ou premier point disponible
   const selectedGym = gyms.find((g) => g.id === selectedGymId);
   const defaultCenter: [number, number] = userLocation
@@ -88,7 +79,7 @@ export default function GymsMap({
 
         {/* Cartographie OpenStreetMap standard */}
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributeurs'
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 

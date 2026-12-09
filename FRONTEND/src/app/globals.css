@@ -120,6 +120,10 @@
 .brand-gradient {
   background: #0e1116;
 }
+.dark .brand-gradient {
+  background: #c6f432;
+  color: #0e1116;
+}
 
 .brand-gradient-subtle {
   background: hsl(var(--muted));
@@ -195,3 +199,9 @@
 /* Contrôles natifs (listes déroulantes, barres de défilement, champs) assortis au thème */
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
+
+/* Cartes : fond OpenStreetMap désaturé pour laisser ressortir les repères de la marque,
+   inversé en mode sombre pour ne pas éblouir. */
+.leaflet-tile-pane { filter: grayscale(1) contrast(0.95) brightness(1.04); }
+.dark .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.85) contrast(0.9); }
+.leaflet-container { font-family: inherit; background: hsl(var(--muted)); }

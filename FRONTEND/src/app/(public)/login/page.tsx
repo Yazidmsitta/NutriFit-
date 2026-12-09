@@ -6,11 +6,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Mail, Lock, Eye, EyeOff, Sparkles, ArrowRight, AlertCircle } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, ArrowRight, AlertCircle, UserRound, ShieldCheck } from "lucide-react";
+import { AuthShell } from "@/components/layout/auth-shell";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/components/ui/toast";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -27,6 +28,25 @@ const loginSchema = z.object({
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
+
+const DEMO_ACCOUNTS = [
+  {
+    label: "Compte athlète",
+    text: "Espace membre complet",
+    email: "user@smartnutrifit.fr",
+    password: "password123",
+    redirect: "/dashboard",
+    icon: UserRound,
+  },
+  {
+    label: "Compte administrateur",
+    text: "Console d'administration",
+    email: "admin@smartnutrifit.fr",
+    password: "admin123",
+    redirect: "/admin",
+    icon: ShieldCheck,
+  },
+];
 
 function LoginForm() {
   const router = useRouter();
@@ -53,7 +73,7 @@ function LoginForm() {
   });
 
 
-  const onSubmit = async (data: LoginFormData) => {
+  const onSubmit = async (data: LoginFormData, target: string = redirectPath) => {
     setErrorMessage(null);
     try {
       await login(data);
@@ -62,7 +82,7 @@ function LoginForm() {
         title: "Connexion réussie",
         description: "Ravi de vous revoir sur NutriFit !",
       });
-      router.push(redirectPath);
+      router.push(target);
       router.refresh();
     } catch (err: any) {
       const msg =
@@ -80,27 +100,14 @@ function LoginForm() {
 
 
   // Compte de démonstration : remplit le formulaire puis connecte directement (1 clic)
-  const handleDemoLogin = (email: string, pass: string) => {
+  const handleDemoLogin = (email: string, pass: string, target: string) => {
     setValue("email", email, { shouldValidate: true });
     setValue("password", pass, { shouldValidate: true });
-    void handleSubmit(onSubmit)();
+    void handleSubmit((data) => onSubmit(data, target))();
   };
 
   return (
-    <Card className="w-full max-w-md shadow-xl border-border/80">
-      <CardHeader className="space-y-3 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl brand-gradient text-white shadow-md">
-          <Sparkles className="h-6 w-6" />
-        </div>
-        <div>
-          <CardTitle className="text-2xl font-bold tracking-tight">Bienvenue</CardTitle>
-          <CardDescription className="text-sm mt-1">
-            Connectez-vous à votre espace personnel NutriFit
-          </CardDescription>
-        </div>
-      </CardHeader>
-
-      <CardContent>
+    <AuthShell title="Bon retour parmi nous" subtitle="Connectez-vous pour retrouver votre tableau de bord.">
         {errorMessage && (
           <div
             className="mb-6 flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs text-destructive"
@@ -112,7 +119,7 @@ function LoginForm() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <form onSubmit={handleSubmit((data) => onSubmit(data))} className="space-y-4" noValidate>
           {/* Email Field */}
           <div className="space-y-1.5">
             <label
@@ -159,7 +166,7 @@ function LoginForm() {
               <Input
                 id="password"
                 type={showPassword ? "text" : "password"}
-                placeholder="••••••••"
+                placeholder="Votre mot de passe"
                 autoComplete="current-password"
                 className="pl-9 pr-10"
                 data-testid="login-password-input"
@@ -195,52 +202,35 @@ function LoginForm() {
           </Button>
         </form>
 
-        {/* Demo Accounts Quick Fill */}
-        <div className="mt-5 rounded-xl border border-dashed border-border p-3.5 bg-muted/40 space-y-2">
-          <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider text-center">
-            Comptes de démonstration (1-clic)
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => handleDemoLogin("user@smartnutrifit.fr", "password123")}
-              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors disabled:opacity-60 disabled:cursor-wait"
-            >
-              <p className="text-xs font-bold text-foreground">Athlète (USER)</p>
-              <p className="text-[10px] text-muted-foreground truncate">user@smartnutrifit.fr</p>
-            </button>
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => handleDemoLogin("coach@smartnutrifit.fr", "coach123")}
-              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors disabled:opacity-60 disabled:cursor-wait"
-            >
-              <p className="text-xs font-bold text-foreground">Coach (COACH)</p>
-              <p className="text-[10px] text-muted-foreground truncate">coach@smartnutrifit.fr</p>
-            </button>
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => handleDemoLogin("owner@smartnutrifit.fr", "owner123")}
-              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors disabled:opacity-60 disabled:cursor-wait"
-            >
-              <p className="text-xs font-bold text-foreground">Gérant (GYM_OWNER)</p>
-              <p className="text-[10px] text-muted-foreground truncate">owner@smartnutrifit.fr</p>
-            </button>
-            <button
-              type="button"
-              disabled={isSubmitting}
-              onClick={() => handleDemoLogin("admin@smartnutrifit.fr", "admin123")}
-              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors disabled:opacity-60 disabled:cursor-wait"
-            >
-              <p className="text-xs font-bold text-foreground">Admin (ADMIN)</p>
-              <p className="text-[10px] text-muted-foreground truncate">admin@smartnutrifit.fr</p>
-            </button>
+        {/* Comptes de démonstration */}
+        <div className="mt-6">
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="h-px flex-1 bg-border" />
+            ou essayez sans compte
+            <span className="h-px flex-1 bg-border" />
+          </div>
+          <div className="mt-4 grid gap-2 sm:grid-cols-2">
+            {DEMO_ACCOUNTS.map((demo) => (
+              <button
+                key={demo.email}
+                type="button"
+                disabled={isSubmitting}
+                onClick={() => handleDemoLogin(demo.email, demo.password, demo.redirect)}
+                className="group flex items-center gap-3 rounded-2xl border border-border bg-background p-3 text-left transition-colors hover:border-foreground/30 hover:bg-muted disabled:cursor-wait disabled:opacity-60"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-muted text-foreground group-hover:bg-card">
+                  <demo.icon className="h-4 w-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-semibold text-foreground">{demo.label}</span>
+                  <span className="block truncate text-xs text-muted-foreground">{demo.text}</span>
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
-        <div className="mt-6 text-center text-xs text-muted-foreground">
+        <div className="mt-8 text-center text-sm text-muted-foreground">
           Pas encore de compte ?{" "}
           <Link
             href="/register"
@@ -250,17 +240,16 @@ function LoginForm() {
             Créer un compte
           </Link>
         </div>
-      </CardContent>
-    </Card>
+    </AuthShell>
   );
 }
 
 export default function LoginPage() {
   return (
-    <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center p-4 sm:p-6">
+    <div className="flex min-h-[calc(100vh-4rem)] items-center">
       <Suspense
         fallback={
-          <Card className="w-full max-w-md p-8 space-y-4">
+          <Card className="mx-auto my-12 w-full max-w-md space-y-4 p-8">
             <Skeleton className="h-12 w-12 rounded-2xl mx-auto" />
             <Skeleton className="h-6 w-48 mx-auto" />
             <Skeleton className="h-10 w-full" />

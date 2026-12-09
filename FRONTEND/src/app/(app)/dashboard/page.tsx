@@ -98,7 +98,7 @@ function NotificationBell() {
       >
         <Bell className="h-5 w-5 text-muted-foreground" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+          <span className="absolute -top-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full bg-lime-400 text-[10px] font-bold text-ink-900 ring-2 ring-background">
             {unreadCount}
           </span>
         )}
@@ -267,16 +267,13 @@ export default function DashboardPage() {
             <StatCard
               title="Calories du jour"
               value={`${stats.todayCalories.toLocaleString("fr-FR")} kcal`}
-              description={`sur ${caloriesTarget.toLocaleString("fr-FR")} kcal`}
+              description={
+                stats.todayCalories <= caloriesTarget
+                  ? `Encore ${(caloriesTarget - stats.todayCalories).toLocaleString("fr-FR")} kcal sur ${caloriesTarget.toLocaleString("fr-FR")}`
+                  : `${(stats.todayCalories - caloriesTarget).toLocaleString("fr-FR")} kcal au-dessus de l'objectif`
+              }
               icon={Flame}
               accent="nutrition"
-              trend={{
-                value: Math.round(
-                  ((stats.todayCalories - caloriesTarget) / caloriesTarget) * 100
-                ),
-                isPositive: stats.todayCalories <= caloriesTarget,
-                label: stats.todayCalories <= caloriesTarget ? "sous l'objectif" : "au-dessus",
-              }}
             />
             <StatCard
               title={`Séances ${period === "week" ? "cette semaine" : "ce mois"}`}
@@ -302,10 +299,6 @@ export default function DashboardPage() {
               description="Progression vers votre objectif"
               icon={TrendingUp}
               accent="nutrition"
-              trend={{
-                value: stats.goalProgress >= 70 ? 5 : -3,
-                isPositive: stats.goalProgress >= 70,
-              }}
             />
           </div>
 

@@ -1,7 +1,7 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Dumbbell, ExternalLink } from "lucide-react";
+import { MapPin, ArrowRight } from "lucide-react";
 import { Gym } from "@/types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Rating } from "@/components/ui/rating";
@@ -28,9 +28,9 @@ export function GymCard({ gym, isSelected, onSelect, className }: GymCardProps) 
         className
       )}
     >
-      <div className="flex flex-col sm:flex-row">
+      <div className="flex flex-col">
         {/* Gym Image */}
-        <div className="relative h-44 sm:h-auto sm:w-52 shrink-0 overflow-hidden bg-muted">
+        <div className="relative h-44 shrink-0 overflow-hidden bg-muted">
           <Image
             src={
               gym.imageUrl ||
@@ -39,7 +39,8 @@ export function GymCard({ gym, isSelected, onSelect, className }: GymCardProps) 
             alt={gym.name}
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, 220px"
+            sizes="(max-width: 1024px) 100vw, 560px"
+            loading="eager"
           />
           {gym.openNow !== undefined && (
             <div className="absolute top-2.5 left-2.5">
@@ -47,8 +48,8 @@ export function GymCard({ gym, isSelected, onSelect, className }: GymCardProps) 
                 className={cn(
                   "px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide backdrop-blur-md shadow-sm",
                   gym.openNow
-                    ? "bg-emerald-600/90 text-white"
-                    : "bg-slate-800/80 text-slate-200"
+                    ? "bg-lime-400 text-ink-900"
+                    : "bg-ink-900/80 text-white"
                 )}
               >
                 {gym.openNow ? "Ouvert" : "Fermé"}
@@ -105,7 +106,6 @@ export function GymCard({ gym, isSelected, onSelect, className }: GymCardProps) 
                     key={idx}
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-muted/80 text-muted-foreground"
                   >
-                    <Dumbbell className="h-3 w-3 text-gym" />
                     <span>{amenity}</span>
                   </span>
                 ))}
@@ -126,7 +126,7 @@ export function GymCard({ gym, isSelected, onSelect, className }: GymCardProps) 
               className="text-xs font-semibold text-gym hover:underline inline-flex items-center gap-1"
             >
               <span>Voir la fiche</span>
-              <ExternalLink className="h-3 w-3" />
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         </CardContent>

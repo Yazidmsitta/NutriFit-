@@ -153,10 +153,8 @@ function GymsContent() {
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        title="Salles de sport partenaires"
-        description="Trouvez et réservez votre club idéal parmi des centaines d'établissements vérifiés."
-        badge="Partenariats Exclusifs"
-        badgeVariant="gym"
+        title="Salles de sport"
+        description="Trouvez une salle près de chez vous : équipements, horaires, tarifs et avis."
         action={
           <div className="flex items-center gap-2">
             {/* Mobile View Toggle */}
@@ -251,9 +249,9 @@ function GymsContent() {
                 data-testid="gyms-sort-select"
               >
                 <option value="rating_desc">Meilleures notes d&apos;abord</option>
-                <option value="price_asc">Prix croissant (Économique)</option>
+                <option value="price_asc">Prix croissant</option>
                 <option value="price_desc">Prix décroissant</option>
-                <option value="distance_asc">Distance (Plus proche)</option>
+                <option value="distance_asc">Les plus proches</option>
               </select>
             </div>
           </div>
@@ -322,7 +320,7 @@ function GymsContent() {
               {/* Gyms Cards List */}
               <div
                 className={cn(
-                  "lg:col-span-7 space-y-4",
+                  "lg:col-span-6 xl:col-span-7 space-y-4",
                   mobileView === "map" && "hidden lg:block"
                 )}
               >
@@ -344,7 +342,7 @@ function GymsContent() {
               {/* Map Panel synced with list */}
               <div
                 className={cn(
-                  "lg:col-span-5 h-[550px] lg:h-[calc(100vh-14rem)] sticky top-24",
+                  "lg:col-span-6 xl:col-span-5 h-[550px] lg:h-[calc(100vh-14rem)] overflow-hidden rounded-2xl border border-border lg:sticky lg:top-24",
                   mobileView === "list" && "hidden lg:block"
                 )}
               >
@@ -412,7 +410,7 @@ function GymsContent() {
 
 export default function GymsPage() {
   return (
-    <div className="container py-6 md:py-10">
+    <div>
       <Suspense
         fallback={
           <div className="space-y-6">

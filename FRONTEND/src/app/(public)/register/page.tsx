@@ -6,11 +6,11 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Mail, Lock, User, Eye, EyeOff, Sparkles, ArrowRight, AlertCircle } from "lucide-react";
+import { Mail, Lock, User, Eye, EyeOff, ArrowRight, AlertCircle } from "lucide-react";
+import { AuthShell } from "@/components/layout/auth-shell";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/components/ui/toast";
 
@@ -99,21 +99,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-8rem)] flex items-center justify-center p-4 sm:p-6">
-      <Card className="w-full max-w-md shadow-xl border-border/80">
-        <CardHeader className="space-y-3 text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl brand-gradient text-white shadow-md">
-            <Sparkles className="h-6 w-6" />
-          </div>
-          <div>
-            <CardTitle className="text-2xl font-bold tracking-tight">Rejoignez-nous</CardTitle>
-            <CardDescription className="text-sm mt-1">
-              Créez votre compte NutriFit en quelques secondes
-            </CardDescription>
-          </div>
-        </CardHeader>
-
-        <CardContent>
+    <div className="flex min-h-[calc(100vh-4rem)] items-center">
+      <AuthShell title="Créez votre compte" subtitle="Quelques secondes suffisent, ensuite on calcule vos objectifs ensemble.">
           {errorMessage && (
             <div
               className="mb-6 flex items-center gap-2.5 rounded-xl border border-destructive/30 bg-destructive/10 p-3.5 text-xs text-destructive"
@@ -219,7 +206,7 @@ export default function RegisterPage() {
                 <Input
                   id="confirmPassword"
                   type={showPassword ? "text" : "password"}
-                  placeholder="••••••••"
+                  placeholder="Répétez le mot de passe"
                   autoComplete="new-password"
                   className="pl-9"
                   data-testid="register-confirm-password-input"
@@ -250,7 +237,7 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <div className="mt-6 text-center text-xs text-muted-foreground">
+          <div className="mt-8 text-center text-sm text-muted-foreground">
             Vous avez déjà un compte ?{" "}
             <Link
               href="/login"
@@ -260,8 +247,7 @@ export default function RegisterPage() {
               Se connecter
             </Link>
           </div>
-        </CardContent>
-      </Card>
+      </AuthShell>
     </div>
   );
 }

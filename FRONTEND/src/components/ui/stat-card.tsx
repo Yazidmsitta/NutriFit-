@@ -26,11 +26,12 @@ export function StatCard({
   accent = "default",
   className,
 }: StatCardProps) {
+  // Une seule teinte d'icône pour tous les indicateurs : la grille reste calme et lisible.
   const accentStyles = {
     default: { iconBg: "bg-muted text-foreground", borderTop: "" },
     gym: { iconBg: "bg-muted text-foreground", borderTop: "" },
-    nutrition: { iconBg: "bg-lime-400 text-ink-900", borderTop: "" },
-    coach: { iconBg: "bg-ink-900 text-lime-400 dark:bg-lime-400 dark:text-ink-900", borderTop: "" },
+    nutrition: { iconBg: "bg-muted text-foreground", borderTop: "" },
+    coach: { iconBg: "bg-muted text-foreground", borderTop: "" },
   };
 
   const currentAccent = accentStyles[accent] || accentStyles.default;
@@ -39,16 +40,16 @@ export function StatCard({
     <Card className={cn("relative overflow-hidden", className)}>
 
       <CardContent className="p-6">
-        <div className="flex items-center justify-between pb-3">
-          <p className="text-sm font-medium text-muted-foreground">{title}</p>
+        <div className="flex items-start justify-between gap-3 pb-3">
+          <p className="pt-1 text-sm font-medium text-muted-foreground">{title}</p>
           {Icon && (
             <div
               className={cn(
-                "flex h-10 w-10 items-center justify-center rounded-xl",
+                "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
                 currentAccent.iconBg
               )}
             >
-              <Icon className="h-5 w-5" aria-hidden="true" />
+              <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
             </div>
           )}
         </div>
@@ -65,17 +66,17 @@ export function StatCard({
                   className={cn(
                     "inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full font-bold text-[11px]",
                     trend.isPositive
-                      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+                      ? "bg-lime-400/15 text-lime-700 dark:text-lime-300 border border-lime-500/25"
                       : "bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20"
                   )}
                 >
                   {trend.isPositive ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
-                  {trend.isPositive ? "+" : ""}
+                  {trend.value > 0 ? "+" : ""}
                   {trend.value}%
                 </span>
               )}
               {trend?.label && <span>{trend.label}</span>}
-              {!trend && description && <span className="line-clamp-1">{description}</span>}
+              {!trend && description && <span className="line-clamp-2">{description}</span>}
             </div>
           )}
         </div>

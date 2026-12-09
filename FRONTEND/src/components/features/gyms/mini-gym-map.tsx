@@ -5,13 +5,12 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-const gymIcon = L.icon({
-  iconUrl: "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png",
-  shadowUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png",
-  iconSize: [26, 42],
-  iconAnchor: [13, 42],
-  popupAnchor: [1, -36],
-  shadowSize: [41, 41],
+const gymIcon = L.divIcon({
+  className: "",
+  html: '<span style="display:block;width:32px;height:32px;border-radius:9999px 9999px 9999px 0;transform:rotate(-45deg);background:#0E1116;border:2px solid #fff;box-shadow:0 4px 12px rgba(14,17,22,.35)"><span style="position:absolute;inset:0;margin:auto;width:11px;height:11px;border-radius:9999px;background:#C6F432"></span></span>',
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+  popupAnchor: [0, -32],
 });
 
 function MapRecenter({ lat, lng }: { lat: number; lng: number }) {

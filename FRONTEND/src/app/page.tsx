@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Activity, ArrowRight, Camera, Dumbbell, MapPin, NotebookPen, ScanLine } from "lucide-react";
+import { Activity, ArrowRight, Camera, Dumbbell, Layers, MapPin, NotebookPen, ScanLine, ScanFace, ShieldCheck } from "lucide-react";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 
 const steps = [
   { n: "01", title: "Entraînez-vous", text: "Le coach reconnaît l'exercice et compte vos répétitions tout seul." },
@@ -7,29 +9,35 @@ const steps = [
   { n: "03", title: "Suivez", text: "Tout arrive dans votre journal et votre tableau de bord." },
 ];
 
+const figures = [
+  { value: "33", label: "points du corps suivis", text: "Squelette estimé à chaque image pour juger l'amplitude et la posture." },
+  { value: "103", label: "catégories d'aliments", text: "Chaque aliment de l'assiette est segmenté séparément." },
+  { value: "101", label: "plats reconnus", text: "Le plat entier est identifié pour guider l'analyse." },
+  { value: "100 %", label: "en local", text: "Caméra et photos sont analysées sur votre machine." },
+];
+
+const stack = [
+  {
+    icon: ScanFace,
+    title: "Coach virtuel · FitMotion",
+    text: "Estimation de pose MediaPipe et classification de l'exercice, comptage des répétitions et conseils en direct.",
+  },
+  {
+    icon: Layers,
+    title: "Analyse de repas",
+    text: "Segmentation YOLOv8 (FoodSeg103), reconnaissance du plat (Food-101), poids estimés puis valeurs Ciqual.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Vous gardez la main",
+    text: "Chaque détection se corrige en un clic : aliment, poids ou exercice. Un repas n'entre dans le journal qu'après votre validation.",
+  },
+];
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Barre du haut */}
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime-400 font-display text-lg font-bold text-ink-900">
-            N
-          </span>
-          <span className="font-display text-lg font-bold">NutriFit</span>
-        </Link>
-        <nav className="flex items-center gap-2">
-          <Link href="/login" className="hidden h-10 items-center rounded-full px-4 text-sm font-semibold hover:bg-muted sm:inline-flex">
-            Se connecter
-          </Link>
-          <Link
-            href="/register"
-            className="inline-flex h-10 items-center rounded-full btn-ink px-5 text-sm font-semibold"
-          >
-            Créer un compte
-          </Link>
-        </nav>
-      </header>
+      <Navbar />
 
       {/* Héro */}
       <section className="mx-auto grid max-w-7xl gap-6 px-5 pb-6 pt-6 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pt-12">
@@ -112,6 +120,46 @@ export default function HomePage() {
         />
       </section>
 
+      {/* Sous le capot */}
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-end">
+          <div>
+            <span className="text-sm font-semibold text-lime-700 dark:text-lime-400">Sous le capot</span>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              De vrais modèles de vision, pas des formulaires.
+            </h2>
+          </div>
+          <p className="text-muted-foreground lg:pb-1">
+            Chaque fonctionnalité repose sur un modèle entraîné et servi par une API dédiée. Le site les interroge
+            directement, et les images ne quittent pas votre ordinateur.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {figures.map((f) => (
+            <div key={f.label} className="rounded-3xl border border-border bg-card p-6">
+              <p className="font-display text-4xl font-bold tracking-tight tabular-nums">{f.value}</p>
+              <p className="mt-1 text-sm font-semibold">{f.label}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{f.text}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          {stack.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="flex gap-4 rounded-3xl border border-border bg-card p-6">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-muted">
+                <Icon className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="font-semibold">{title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Comment ça marche */}
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
         <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Comment ça marche</h2>
@@ -147,9 +195,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-border py-6 text-center text-xs text-muted-foreground">
-        NutriFit · projet de fin d&apos;études
-      </footer>
+      <Footer />
     </div>
   );
 }

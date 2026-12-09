@@ -44,7 +44,7 @@ export function GymGallery({ mainImage, images = [], name, className }: GymGalle
                   : "border-transparent opacity-70 hover:opacity-100"
               )}
             >
-              <Image src={img} alt={`${name} miniature ${idx + 1}`} fill className="object-cover" />
+              <Image src={img} alt={`${name} miniature ${idx + 1}`} fill sizes="96px" loading="eager" className="object-cover" />
             </button>
           ))}
         </div>
