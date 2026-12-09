@@ -22,6 +22,13 @@ The current automatic model covers squat, push-up, barbell biceps curl, shoulder
 
 The API runs at `http://localhost:8000`. Training datasets and video files are local and are not required for inference.
 
+## Use with the NutriFit website
+
+The NutriFit site (`/coach` page) calls this API directly from the browser: it sends webcam frames to
+`POST /api/frame` and reads the detected exercise, rep count and posture feedback. From the repository root,
+`npm run dev` starts this API automatically on port 8000 with local settings (`AI_ALLOW_ANONYMOUS=1`,
+`AI_CORS_ORIGINS=http://localhost:3000`). No Firebase account is needed locally.
+
 ## Main components
 
 - `inference/`: FastAPI service, MediaPipe pose processing, classification, form feedback, and repetition counting.

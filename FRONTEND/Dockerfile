@@ -20,6 +20,14 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
+# Adresses des services, figées dans le code au moment du build (variables NEXT_PUBLIC_*)
+ARG NEXT_PUBLIC_API_URL=http://localhost:8080/api
+ARG NEXT_PUBLIC_FITMOTION_URL=http://localhost:8000
+ARG NEXT_PUBLIC_MEAL_API_URL=http://localhost:8001
+ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL \
+    NEXT_PUBLIC_FITMOTION_URL=$NEXT_PUBLIC_FITMOTION_URL \
+    NEXT_PUBLIC_MEAL_API_URL=$NEXT_PUBLIC_MEAL_API_URL
+
 # Set environment variables for production build
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production

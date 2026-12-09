@@ -48,6 +48,31 @@ Adresse : http://127.0.0.1:8769/. Les analyses et pesées restent dans results/,
 
 Ancien modèle : relancer start_nutrition.ps1 avec -Recognition legacy. Aucun checkpoint n'est écrasé.
 
+## Utilisation avec le site NutriFit (API JSON)
+
+Le site NutriFit (page `/nutrition/analyze`) n'utilise pas les pages HTML ci-dessus : il appelle l'API JSON
+`smartnutrifit/api.py`, qui reprend exactement la même chaîne (segmentation → reconnaissance → grammes →
+Ciqual → corrections). Elle est lancée automatiquement par `npm run dev` à la racine du dépôt, ou à la main :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-runtime.txt -r requirements-api.txt
+$env:SMARTNUTRIFIT_DEVICE="cpu"   # ou cuda:0 avec une carte NVIDIA
+.\.venv\Scripts\python.exe -m uvicorn smartnutrifit.api:app --host 127.0.0.1 --port 8001
+```
+
+| Route | Rôle |
+|---|---|
+| `GET /api/health` | État du service et poids manquants |
+| `GET /api/catalog` | Aliments Ciqual et classes reconnues |
+| `POST /api/analyses` | Analyse d'une photo (champ `image`, JPEG/PNG) |
+| `POST /api/analyses/{id}/recalculate` | Recalcul après corrections (aliment, référence Ciqual, grammes, ajouts) |
+| `GET /api/analyses/{id}/preview` | Image avec les aliments détectés |
+| `POST /api/manual` | Calcul manuel sans photo |
+| `GET /api/marker` | Marqueur ArUco à imprimer |
+
+Avec Python 3.11, `numpy` 2.4.x est utilisé (2.5.x exige Python 3.12). Sans `FoodCNN-main`, les grammes sont
+saisis à la main ou estimés avec le marqueur ArUco.
+
 ## Tests
 
 ```powershell

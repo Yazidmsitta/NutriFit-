@@ -1,132 +1,124 @@
-# Smart NutriFit — Web Frontend
+# NutriFit — Frontend
 
-Frontend Next.js 14+ (App Router) avec TypeScript pour la plateforme **Smart NutriFit**.
+Application web de NutriFit, en Next.js 14 (App Router) et TypeScript.
 
-Le frontend communique avec :
-- **Backend Spring Boot** : Gestion utilisateurs, authentification JWT, gestion des salles de sport, abonnements, journalisation.
-- **Microservices IA FastAPI** : Détection et analyse de repas par vision par ordinateur, modèles MediaPipe / Pose Estimation.
-- **Nginx Reverse Gateway** : Routage unifié vers Spring Boot (`/api/...`) et FastAPI (`/api/ai/...`).
+> Pour lancer **tout le projet** (site + coach virtuel + détection de repas), utilisez `npm run dev`
+> **à la racine du dépôt** : voir le [README principal](../README.md). Ce document décrit le site seul.
 
----
+## Comment le site communique
 
-## 🛠️ Stack Technique
+```text
+                       ┌──────────────────────────────┐
+                       │  Site Next.js  (port 3000)   │
+                       └──┬─────────────┬──────────┬──┘
+                          │             │          │
+             images webcam│    photos   │          │ comptes, salles, profil
+                          ▼             ▼          ▼
+            ┌──────────────────┐ ┌──────────────┐ ┌───────────────────────┐
+            │ FitMotion  :8000 │ │ Repas  :8001 │ │ Backend Spring  :8080 │
+            │ coach virtuel    │ │ détection    │ │ (en cours, optionnel) │
+            └──────────────────┘ └──────────────┘ └───────────────────────┘
+```
 
-- **Framework** : [Next.js 14+](https://nextjs.org/) (App Router, mode standalone)
-- **Langage & Typage** : [TypeScript](https://www.typescriptlang.org/)
-- **Design & Styles** : [Tailwind CSS](https://tailwindcss.com/), [shadcn/ui](https://ui.shadcn.com/), Lucide React, Design Tokens Stitch
-- **Gestion d'état serveur** : [TanStack Query v5](https://tanstack.com/query)
-- **Client HTTP** : [Axios](https://axios-http.com/) avec intercepteurs typés (injection JWT `Bearer` & redirection automatique sur `401 Unauthorized`)
-- **Formulaires & Validation** : [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
-- **Cartographie** : [React-Leaflet](https://react-leaflet.js.org/) + [Leaflet](https://leafletjs.com/) (OpenStreetMap)
-- **Graphiques & Données** : [Recharts](https://recharts.org/)
-- **Vision par Ordinateur IA** : [@mediapipe/tasks-vision](https://developers.google.com/mediapipe/solutions/vision)
-- **Thème** : [next-themes](https://github.com/pacocoursey/next-themes) (Mode clair / sombre)
-- **PWA** : `next-pwa` avec support `manifest.json`
-- **Qualité de code** : ESLint + Prettier avec plugin Tailwind CSS
+- Le navigateur appelle **directement** les deux services d'IA (FastAPI), sans passer par le backend.
+- Tant que le backend n'est pas lancé, le site fonctionne en **mode démo** : connexion avec les comptes de
+  démonstration, journal et historique des séances gardés dans le navigateur (`localStorage`).
 
----
+| Page | Rôle | Service utilisé |
+|---|---|---|
+| `/` | Accueil | — |
+| `/login`, `/register`, `/onboarding` | Compte | Backend (ou démo) |
+| `/dashboard` | Tableau de bord | Backend (ou démo) |
+| `/coach` | Coach virtuel : exercice détecté automatiquement, répétitions, posture ; choix manuel en secours | FitMotion |
+| `/coach/history` | Historique des séances | navigateur |
+| `/nutrition/analyze` | Analyse de repas : photo → aliments → grammes → calories (Ciqual), corrections, calcul manuel, marqueur ArUco | Détection de repas |
+| `/journal` | Journal alimentaire | Backend (ou navigateur) |
+| `/gyms`, `/gyms/[id]` | Salles de sport et carte | Backend (ou démo) |
+| `/profile`, `/admin` | Profil, administration | Backend (ou démo) |
 
-## 📁 Architecture des dossiers
+## Technologies
+
+- **Next.js 14** (App Router, sortie `standalone`), **TypeScript**
+- **Tailwind CSS** + composants de type shadcn/ui, icônes **Lucide**
+- **TanStack Query** (données serveur), **Axios** (backend, avec jeton JWT), `fetch` (services d'IA)
+- **React Hook Form** + **Zod** (formulaires), **Recharts** (graphiques), **React-Leaflet** (carte OpenStreetMap)
+- **next-themes** (clair / sombre), **next-pwa**
+
+## Charte graphique « Énergie »
+
+| Élément | Valeur |
+|---|---|
+| Encre (texte, fonds sombres) | `#0E1116` — classes `ink-*` |
+| Citron (accent) | `#C6F432` — classes `lime-*` |
+| Fond | `#F4F5F7` |
+| Titres | Space Grotesk (`font-display`) |
+| Texte | Inter |
+
+Les variables du thème sont dans `src/app/globals.css` et les couleurs dans `tailwind.config.js`.
+
+## Organisation du code
 
 ```text
 src/
-├── app/                        # Next.js 14 App Router (routes & pages)
-│   ├── globals.css             # Styles globaux + variables design system Stitch
-│   ├── layout.tsx              # Layout racine (Providers, Navbar, Footer)
-│   └── page.tsx                # Page d'accueil Smart NutriFit
+├── app/
+│   ├── page.tsx                 # Accueil
+│   ├── (public)/                # Connexion, inscription
+│   ├── (app)/                   # Pages connectées (barre latérale)
+│   │   ├── coach/               # Coach virtuel + historique
+│   │   ├── nutrition/analyze/   # Analyse de repas
+│   │   ├── dashboard/  journal/  gyms/  profile/  onboarding/
+│   ├── (admin)/                 # Administration
+│   └── globals.css              # Thème
 ├── components/
-│   ├── ui/                     # Composants réutilisables shadcn/ui (Button, Card, Input...)
-│   ├── layout/                 # Éléments globaux (Navbar, Footer, Sidebar)
-│   ├── features/               # Modules métier spécifiques
-│   │   ├── gyms/               # Salles de sport, carte OSM, fiches détaillées
-│   │   ├── nutrition/          # Analyse de repas, journal alimentaire, scanners
-│   │   ├── coach/              # Coach virtuel, vision MediaPipe en temps réel
-│   │   ├── dashboard/          # Tableaux de bord et métriques santé/sport
-│   │   └── admin/              # Espace administration et gestion
-│   └── providers.tsx           # React Query + next-themes Provider wrapper
-├── lib/
-│   ├── api.ts                  # Instance Axios typée avec intercepteurs JWT & 401
-│   ├── auth.ts                 # Gestion stockage tokens & helpers session
-│   └── utils.ts                # Utilitaires (cn, tailwind-merge)
-├── hooks/
-│   └── useAuth.ts              # Hook personnalisé d'authentification TanStack Query
-├── types/
-│   └── index.ts                # Types TypeScript globaux (User, Gym, MealLog, Coach...)
-└── services/
-    └── index.ts                # Appels API modulaires (authService, gymService, nutritionService...)
+│   ├── ui/                      # Composants de base (Button, Card, StatCard…)
+│   ├── layout/                  # Navbar, Footer
+│   └── features/                # Composants métier (gyms, dashboard, admin)
+├── services/
+│   ├── fitmotion.ts             # Client du coach virtuel (FitMotion)
+│   ├── meal-detection.ts        # Client de la détection de repas
+│   ├── coach-history.ts         # Historique des séances (navigateur)
+│   ├── nutrition.ts             # Repas du journal (backend ou navigateur)
+│   └── index.ts, gyms.ts, dashboard.ts
+├── lib/                         # Client Axios, session, utilitaires
+├── hooks/                       # useAuth
+├── types/                       # Types partagés
+└── middleware.ts                # Protection des pages connectées
 ```
 
----
+## Configuration
 
-## ⚙️ Configuration (.env)
-
-Copiez le fichier `.env.example` vers `.env.local` :
-
-```bash
-cp .env.example .env.local
-```
-
-Variables disponibles :
+Copiez `.env.example` en `.env.local` si vous devez changer une adresse :
 
 ```env
-# URL de l'API Gateway Nginx (routage vers Spring Boot)
-NEXT_PUBLIC_API_URL=http://localhost:8080/api
-
-# URL des services IA FastAPI
-NEXT_PUBLIC_AI_API_URL=http://localhost:8000/api/ai
-
-# Environnement
+NEXT_PUBLIC_API_URL=http://localhost:8080/api        # backend Spring Boot
+NEXT_PUBLIC_FITMOTION_URL=http://localhost:8000      # coach virtuel
+NEXT_PUBLIC_MEAL_API_URL=http://localhost:8001       # détection de repas
 NEXT_PUBLIC_APP_ENV=development
 ```
 
----
+Les variables `NEXT_PUBLIC_*` sont intégrées au code au moment du build : après un changement, relancez le
+serveur de développement ou refaites le build.
 
-## 🚀 Commandes d'exécution
+## Commandes (dans ce dossier)
 
-### 1. Développement local
-
-```bash
-# Installation des dépendances
-npm install --legacy-peer-deps
-
-# Démarrer le serveur de développement
-npm run dev
+```powershell
+npm run dev       # le site seul (sans les IA) — équivalent de « npm run dev:site » à la racine
+npm run build     # build de production
+npm run start     # sert le build de production
+npm run lint      # vérification ESLint
+npm run format    # mise en forme Prettier
 ```
 
-L'application sera accessible sur [http://localhost:3000](http://localhost:3000).
+Ne lancez pas `npm run build` pendant que `npm run dev` tourne : les deux écrivent dans le dossier `.next`.
 
-### 2. Vérification & Formatage
+## Docker
 
-```bash
-# Linter
-npm run lint
+Le `Dockerfile` construit une image `standalone` légère. Les adresses des services se passent **au build** :
 
-# Formater le code avec Prettier
-npm run format
+```powershell
+docker build -t nutrifit-web `
+  --build-arg NEXT_PUBLIC_API_URL=http://localhost:8080/api `
+  --build-arg NEXT_PUBLIC_FITMOTION_URL=http://localhost:8000 `
+  --build-arg NEXT_PUBLIC_MEAL_API_URL=http://localhost:8001 .
+docker run -p 3000:3000 nutrifit-web
 ```
-
-### 3. Build de production
-
-```bash
-npm run build
-npm run start
-```
-
----
-
-## 🐳 Déploiement avec Docker (Multi-stage Standalone)
-
-Le projet inclut un `Dockerfile` multi-étapes optimisé pour Next.js en mode `standalone` :
-
-### Construire l'image Docker :
-
-```bash
-docker build -t smart-nutrifit-web .
-```
-
-### Lancer le conteneur :
-
-```bash
-docker run -p 3000:3000 -e NEXT_PUBLIC_API_URL=http://localhost:8080/api smart-nutrifit-web
-```
-
