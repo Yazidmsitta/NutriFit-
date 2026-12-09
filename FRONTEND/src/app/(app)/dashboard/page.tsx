@@ -199,7 +199,7 @@ export default function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
-            Bonjour, {user?.firstName || user?.name || "Athlète"} 👋
+            Bonjour, {user?.firstName || user?.name || "Athlète"}
           </h1>
           <p className="text-sm text-muted-foreground">
             Voici le récapitulatif de votre nutrition et de vos entraînements.
@@ -283,7 +283,7 @@ export default function DashboardPage() {
               value={`${stats.weekSessions} / ${stats.weekSessionsTarget}`}
               description={
                 stats.weekSessions >= stats.weekSessionsTarget
-                  ? "Objectif atteint ! 🎉"
+                  ? "Objectif atteint !"
                   : "En bonne voie"
               }
               icon={Dumbbell}

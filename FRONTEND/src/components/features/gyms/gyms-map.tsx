@@ -8,6 +8,7 @@ import { Gym } from "@/types";
 import { Rating } from "@/components/ui/rating";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { LocateFixed } from "lucide-react";
 
 // Résolution des icônes Leaflet manquantes dans Next.js Webpack
 const defaultIcon = L.icon({
@@ -95,8 +96,9 @@ export default function GymsMap({
         {userLocation && (
           <Marker position={[userLocation.lat, userLocation.lng]} icon={userIcon}>
             <Popup>
-              <div className="p-1 text-center font-medium text-xs">
-                📍 Votre position actuelle
+              <div className="flex items-center gap-1.5 p-1 text-xs font-medium">
+                <LocateFixed className="h-3.5 w-3.5 shrink-0" />
+                Votre position actuelle
               </div>
             </Popup>
           </Marker>

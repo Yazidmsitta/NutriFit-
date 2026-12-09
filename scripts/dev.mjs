@@ -9,7 +9,7 @@
  * Tout s'affiche dans un seul terminal, chaque ligne préfixée par son service.
  * Ctrl+C arrête l'ensemble.
  */
-import { existsSync } from "node:fs";
+import { existsSync, rmSync } from "node:fs";
 import { createServer } from "node:net";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,6 +43,9 @@ const SERVICES = {
     command: "npm run dev",
     url: "http://localhost:3000",
     port: 3000,
+    // Cache de compilation repart de zéro à chaque lancement : un cache abîmé
+    // (pages sans JavaScript, erreurs 500) ne survit jamais à un redémarrage.
+    clean: join(ROOT, "FRONTEND", ".next"),
     check: () => (existsSync(join(ROOT, "FRONTEND", "node_modules")) ? null : "dépendances absentes : lancez « npm install » à la racine"),
   },
   coach: {
@@ -103,6 +106,7 @@ for (const key of selected) {
     skipped.push(`${service.name} : ${problem}`);
     continue;
   }
+  if (service.clean) rmSync(service.clean, { recursive: true, force: true });
   commands.push({
     name: service.name,
     prefixColor: service.prefixColor,
@@ -118,7 +122,7 @@ for (const key of selected) {
   const off = skipped.find((line) => line.startsWith(s.name + " "));
   console.log(`  ${s.name.padEnd(6)} ${off ? "non lancé" : s.url}`);
 }
-for (const line of skipped) console.warn(`\n  ⚠ ${line}`);
+for (const line of skipped) console.warn(`\n  Attention · ${line}`);
 if (!commands.length) {
   console.error("\n  Aucun service lancé.\n");
   process.exit(1);

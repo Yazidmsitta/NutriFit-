@@ -32,6 +32,7 @@ FRONTEND/.pnp.js
 FRONTEND/.yarn/cache
 FRONTEND/coverage/
 FRONTEND/.next/
+FRONTEND/.next-*/
 FRONTEND/out/
 FRONTEND/build/
 FRONTEND/.vercel

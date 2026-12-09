@@ -52,10 +52,6 @@ function LoginForm() {
     },
   });
 
-  const handleFillDemo = (email: string, pass: string) => {
-    setValue("email", email, { shouldValidate: true });
-    setValue("password", pass, { shouldValidate: true });
-  };
 
   const onSubmit = async (data: LoginFormData) => {
     setErrorMessage(null);
@@ -80,6 +76,14 @@ function LoginForm() {
         description: msg,
       });
     }
+  };
+
+
+  // Compte de démonstration : remplit le formulaire puis connecte directement (1 clic)
+  const handleDemoLogin = (email: string, pass: string) => {
+    setValue("email", email, { shouldValidate: true });
+    setValue("password", pass, { shouldValidate: true });
+    void handleSubmit(onSubmit)();
   };
 
   return (
@@ -199,32 +203,36 @@ function LoginForm() {
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => handleFillDemo("user@smartnutrifit.fr", "password123")}
-              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors"
+              disabled={isSubmitting}
+              onClick={() => handleDemoLogin("user@smartnutrifit.fr", "password123")}
+              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors disabled:opacity-60 disabled:cursor-wait"
             >
               <p className="text-xs font-bold text-foreground">Athlète (USER)</p>
               <p className="text-[10px] text-muted-foreground truncate">user@smartnutrifit.fr</p>
             </button>
             <button
               type="button"
-              onClick={() => handleFillDemo("coach@smartnutrifit.fr", "coach123")}
-              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors"
+              disabled={isSubmitting}
+              onClick={() => handleDemoLogin("coach@smartnutrifit.fr", "coach123")}
+              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors disabled:opacity-60 disabled:cursor-wait"
             >
               <p className="text-xs font-bold text-foreground">Coach (COACH)</p>
               <p className="text-[10px] text-muted-foreground truncate">coach@smartnutrifit.fr</p>
             </button>
             <button
               type="button"
-              onClick={() => handleFillDemo("owner@smartnutrifit.fr", "owner123")}
-              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors"
+              disabled={isSubmitting}
+              onClick={() => handleDemoLogin("owner@smartnutrifit.fr", "owner123")}
+              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors disabled:opacity-60 disabled:cursor-wait"
             >
               <p className="text-xs font-bold text-foreground">Gérant (GYM_OWNER)</p>
               <p className="text-[10px] text-muted-foreground truncate">owner@smartnutrifit.fr</p>
             </button>
             <button
               type="button"
-              onClick={() => handleFillDemo("admin@smartnutrifit.fr", "admin123")}
-              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors"
+              disabled={isSubmitting}
+              onClick={() => handleDemoLogin("admin@smartnutrifit.fr", "admin123")}
+              className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-left transition-colors disabled:opacity-60 disabled:cursor-wait"
             >
               <p className="text-xs font-bold text-foreground">Admin (ADMIN)</p>
               <p className="text-[10px] text-muted-foreground truncate">admin@smartnutrifit.fr</p>
