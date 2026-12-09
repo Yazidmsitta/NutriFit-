@@ -11,13 +11,23 @@ Plateforme fitness et nutrition, organisée en **4 parties**, chacune dans son p
 
 ## Lancer le projet en local
 
-Double-cliquez sur **`lancer_nutrifit.bat`** : il ouvre trois fenêtres et le navigateur.
+À la racine du projet :
 
-| Service | Adresse | Page du site qui l'utilise |
-|---|---|---|
-| Site (Next.js) | http://localhost:3000 | toutes |
-| Coach virtuel (FitMotion) | http://localhost:8000 | `/coach` |
-| Détection de repas | http://localhost:8001 | `/nutrition/analyze` |
+```powershell
+npm run dev
+```
+
+Une seule commande démarre les trois services dans le même terminal, chaque ligne préfixée par son nom.
+`Ctrl+C` arrête l'ensemble. Ouvrez ensuite http://localhost:3000.
+
+| Service | Préfixe | Adresse | Page du site qui l'utilise |
+|---|---|---|---|
+| Site (Next.js) | `[site]` | http://localhost:3000 | toutes |
+| Coach virtuel (FitMotion) | `[coach]` | http://localhost:8000 | `/coach` |
+| Détection de repas | `[repas]` | http://localhost:8001 | `/nutrition/analyze` |
+
+Pour lancer un seul service : `npm run dev:site`, `npm run dev:coach` ou `npm run dev:repas`.
+La configuration des trois services est dans [`scripts/dev.mjs`](scripts/dev.mjs).
 
 Le site parle **directement** aux deux IA, sans passer par le backend Spring. Sans backend, la connexion
 utilise les comptes de démonstration et le journal est gardé dans le navigateur.
@@ -29,7 +39,7 @@ cd FitMotion; python -m venv .venv; .venv\Scripts\pip install -r requirements.tx
 cd DETECTION_REPAS\SmartNutriFit_FoodSeg; python -m venv .venv
 .venv\Scripts\pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\pip install -r requirements-runtime.txt -r requirements-api.txt; cd ..\..
-cd FRONTEND; npm install
+npm install   # installe aussi les dépendances du site (FRONTEND)
 ```
 
 Les adresses des IA se règlent dans `FRONTEND/.env.local` (voir `FRONTEND/.env.example`).

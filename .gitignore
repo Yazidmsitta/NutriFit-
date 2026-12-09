@@ -25,6 +25,7 @@
 **/*.pfx
 
 # ---------- FRONTEND (Next.js) ----------
+/node_modules/
 FRONTEND/node_modules/
 FRONTEND/.pnp
 FRONTEND/.pnp.js
