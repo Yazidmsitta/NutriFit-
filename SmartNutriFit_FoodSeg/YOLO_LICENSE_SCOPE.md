@@ -1,0 +1,15 @@
+# Remise directe universitaire — droits et notices YOLO
+
+Le titulaire des contributions originales Smart NutriFit autorise explicitement le 15 décembre 2026 leur remise sous AGPL-3.0, avec leurs sources correspondantes, pour ses seules contributions couvertes par l'intégration YOLO. Cette déclaration n'attribue aucun droit sur les contributions des collègues. BACKEND et frontEnd ne sont ni copiés ni relicenciés. Les composants tiers conservent leurs licences et attributions propres ; cette notice ne remplace pas MIT ou Apache pour les composants séparés.
+
+Le checkpoint original est inchangé. Origine : compte magnusdtd, https://huggingface.co/magnusdtd/yolov8-foodseg103/tree/cd5730d1f55638b304a9ec249931301e069d3f88 . La fiche déclare Apache-2.0. Les métadonnées automatiques Ultralytics indiquent AGPL-3.0 : les notices des deux sources sont conservées sans prétendre qu'Apache efface les obligations AGPL. Ultralytics : https://github.com/ultralytics/ultralytics ; versions 8.3.228 et 8.4.203 fournies avec leurs sources et licences. Copyrights et attributions des auteurs dans ces sources conservés.
+
+Le best.pt final est une modification par fine-tuning local de la lignée FoodSeg103. Configuration du dernier entraînement : epochs=20, fournie avec les résultats CSV. La présente notice signale la modification à la date de remise ; aucun champ des checkpoints n'est modifié. La date précise du fine-tuning n'est pas inventée. La configuration copiée a uniquement été adaptée pour remplacer le chemin personnel save_dir par un chemin relatif ; l'original reste intact.
+
+Le destinataire reçoit les droits de copie, modification et redistribution du travail couvert selon AGPL-3.0. Aucune restriction « soutenance uniquement » ni NDA ne retire ces droits. Les travaux indépendants simplement agrégés ne sont pas automatiquement soumis à AGPL (section 5). Une remise privée n'exige pas à elle seule une publication mondiale ; les redistributions et les interactions réseau avec une version modifiée sont soumises aux obligations applicables, notamment l'accès aux sources de la section 13.
+
+Absence de garantie : le travail couvert est remis sans garantie de fonctionnement, précision ou adaptation, dans les limites des licences jointes. Les textes complets sont dans LICENSES. Références : https://www.gnu.org/licenses/agpl-3.0.html ; https://www.apache.org/licenses/LICENSE-2.0 ; https://www.ultralytics.com/license .
+
+Les poids modifiables, architectures, scripts disponibles d'inférence, de post-traitement et d'entraînement, configuration du dernier entraînement et sources de dépendance identifiées accompagnent le transfert. Les datasets ne sont pas automatiquement assimilés à du code source transmissible et ne sont pas inclus. La commande interactive exacte du dernier lancement n'a pas été retrouvée et n'est pas inventée. Aucune clé, donnée personnelle ou photo privée n'est requise pour l'inférence.
+
+Livraison distante : https://huggingface.co/AmineCh11/SmartNutriFit-Models . Aucun poids modifié et aucune licence attribuée aux contributions indépendantes de BACKEND/frontEnd.

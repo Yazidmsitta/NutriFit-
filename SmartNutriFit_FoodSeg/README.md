@@ -2,7 +2,7 @@
 
 Le code local préparé regroupe YOLOv8n-seg FoodSeg103 final20époques (104indices), ViT Food101, FoodCNN, Ciqual2025, corrections permanentes par image et chatbot Gemini avec Markdown sécurisé.
 
-**Livraison du code uniquement :** les poids restent à récupérer séparément. Le checkpoint final nécessite encore un canal de distribution autorisé ; un clonage sans poids ne permet pas de lancer l’application. Les fichiers BACKEND et frontEnd ne font pas partie de cette livraison.
+**Code publié ; quatre modèles disponibles sur le dépôt privé Hugging Face AmineCh11/SmartNutriFit-Models.** Utiliser download_models.py après authentification et autorisation en lecture. Un compte connecté seul ne suffit pas.
 
 Guide complet : [INSTALLATION_SMART_NUTRIFIT.md](../INSTALLATION_SMART_NUTRIFIT.md). Modèles : [CHECKPOINTS.md](CHECKPOINTS.md). Conditions : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

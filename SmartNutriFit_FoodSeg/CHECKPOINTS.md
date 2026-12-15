@@ -1,6 +1,6 @@
-# Checkpoints du module final
+# Checkpoints Smart NutriFit
 
-Les binaires sont présents dans la préparation locale mais restent ignorés par Git. Aucun poids ni pointeur LFS n’est publié par cette préparation. Le checkpoint final n’a pas encore de canal distant autorisé ; un clonage seul ne suffit pas.
+Les quatre modèles requis sont disponibles dans le dépôt privé https://huggingface.co/AmineCh11/SmartNutriFit-Models . Ils restent ignorés par GitHub. Après accès autorisé et connexion Python, utiliser download_models.py puis verify_model_files.py. Les chemins et la révision sont épinglés dans MODEL_MANIFEST.json.
 
 | Chemin relatif au dépôt | Mio | Requis | SHA256 |
 |---|---:|---|---|
@@ -10,15 +10,10 @@ Les binaires sont présents dans la préparation locale mais restent ignorés pa
 | `FoodCNN-main/best_finetuned_combined_model.pth` | 83.51 | oui | `afd8462c5908778d3d0d0bb96f59d3ea082adce17c35e62e46cd41d8df7d50ad` |
 | `SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/weights/best.pt` | 7.09 | secours facultatif | `0a1b46ad73af4836f55ed646265799800742e3f3cba7a746be2967c584ecc96c` |
 
-Le chargeur utilise aussi le YOLO original pour vérifier sa taxonomie. Les configurations ViT et manifestes sont inclus. FoodCNN-main doit rester frère du dossier SmartNutriFit_FoodSeg.
+Le YOLO original sert aussi à vérifier la taxonomie. L'ancien YOLO 44 époques est facultatif, non inclus dans cette publication de modèles. Les configurations ViT sont dans GitHub et FoodCNN-main reste frère du module.
 
-Les sources publiques sont indiquées dans MODEL_MANIFEST.json. fetch_public_models.py télécharge uniquement les fichiers ayant une URL et vérifie taille/SHA avant installation. Il refuse d’écraser un fichier existant différent et ne remplace jamais un checkpoint final manquant par l’ancien. Aucun téléchargement de poids n’a été effectué pendant cette préparation.
-
-ViT : Apache2.0 déclarée ; FoodCNN : MIT. Le checkpoint dérivé YOLO conserve l’incertitude Apache annoncée par la fiche / AGPL indiquée par les métadonnées. Voir THIRD_PARTY_NOTICES.md et clarifier les conditions avant redistribution du dérivé. Aucune autorisation n’est inventée.
-
-LFS installé mais quota et récupération par le collègue non confirmés. Le ViT dépasse100Mio et ne doit pas être ajouté en Git ordinaire. Les URLs publiques évitent de redistribuer une copie des poids des auteurs dans ce dépôt, mais n’établissent pas la disponibilité distante du dérivé final.
-
-Depuis SmartNutriFit_FoodSeg :
+Les poids, licences, attributions et sources correspondantes sont hébergés ensemble. Voir YOLO_LICENSE_SCOPE.md et THIRD_PARTY_NOTICES.md. Aucun token dans Git. Le script historique fetch_public_models.py ne récupère que certains poids amont ; pour l'installation complète, utiliser :
 ```powershell
+.\.venv\Scripts\python.exe -B download_models.py
 .\.venv\Scripts\python.exe -B verify_model_files.py
 ```

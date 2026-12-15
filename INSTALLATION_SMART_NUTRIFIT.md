@@ -1,102 +1,67 @@
-# Installation du module Smart NutriFit
+# Installer Smart NutriFit depuis GitHub et Hugging Face
 
-**Livraison du code et des configurations uniquement.** Les checkpoints sont exclus : le modèle final n’a pas encore de source distante de récupération autorisée. Un clonage seul ne permet donc pas de lancer toute l’application. Les fichiers des collaborateurs ne sont pas modifiés.
+Le code est sur la branche Detection_Repas. Les quatre modèles sont sur le dépôt **privé** https://huggingface.co/AmineCh11/SmartNutriFit-Models . Aucun poids ou token n'est stocké dans GitHub. Les téléchargements sont épinglés à un commit et vérifiés par taille et SHA-256, sans remplacement silencieux d'un modèle différent.
 
-## 1. Organisation et prérequis
-Le module Python se trouve dans SmartNutriFit_FoodSeg/, FoodCNN-main/ est son dossier frère. BACKEND/ appartient au projet collaboratif et n’est pas modifié par cette préparation. Le module expose une interface locale /photo ; aucune API JSON d’analyse destinée au frontend commun n’est prétendue. L’intégration au frontend commun reste un travail distinct.
+## 1. Accès autorisé aux modèles privés
+Le compte du propriétaire AmineCh11 a été vérifié. L'accès du collègue reste à organiser : son seul compte Hugging Face, même connecté, ne donne pas accès à ce dépôt personnel privé. Une erreur 404 peut signifier un accès non autorisé, pas une absence du dépôt.
 
-Windows11, Python3.12, stockage disponible pour les modèles (~426Mio requis, plus packages PyTorch) et, pour CUDA, pilote NVIDIA compatible. CPU reste utilisable explicitement mais plus lent. Aucune installation ou aucun entraînement n’est lancé automatiquement.
+Solution immédiate conservant ce dépôt : le propriétaire crée manuellement un **nouveau token fine-grained dédié**, nommé par exemple smartnutrifit-collegue-read, limité à la lecture des contenus de **AmineCh11/SmartNutriFit-Models uniquement**, sans écriture ni permission d'autres dépôts. Le transmettre au seul collègue par un canal privé sécurisé, jamais dans Git, cette conversation, un script, un journal ou une capture. C'est une clé d'accès limitée et révocable, pas le token Write personnel utilisé pour publier. Révoquer ce token lorsqu'il n'est plus nécessaire. Le collègue le saisit lui-même dans l'invite sécurisée ci-dessous. Aucun token n'a été créé ou transmis automatiquement.
 
-Utiliser un chemin court, par exemple C:\dev\NutriFit-, pour éviter la limite Windows des chemins longs, notamment dans history/<hash> des corrections. Le premier contrôle dans un dossier très imbriqué a rencontré cette limite ; aucun contournement de sécurité Windows n’a été appliqué.
+Autre option à organiser ultérieurement : héberger le dépôt au sein d'une organisation et autoriser le compte du collègue en lecture, puis utiliser son propre token. Le partage externe avancé dépend des fonctionnalités de l'organisation. Aucun transfert de dépôt ni changement de visibilité n'est effectué ici.
 
-Pour récupérer le code publié :
+Références : https://huggingface.co/docs/hub/security-tokens et https://huggingface.co/docs/hub/repositories-settings . Ne pas confondre dépôt privé et modèle public gated.
+
+## 2. Récupérer le code et installer
+Windows, Python 3.12, disque disponible pour PyTorch et les modèles (environ 426 Mio pour les poids, davantage avec le cache). Utiliser un chemin court pour éviter les limites Windows.
 ```powershell
-git clone --branch Detection_Repas --single-branch https://github.com/Yazidmsitta/NutriFit-.git
-Set-Location "NutriFit-\SmartNutriFit_FoodSeg"
+git clone --branch Detection_Repas --single-branch https://github.com/Yazidmsitta/NutriFit-.git C:\dev\NutriFit-
+Set-Location C:\dev\NutriFit-\SmartNutriFit_FoodSeg
 py -3.12 -m venv .venv
-```
-
-## 2. Dépendances
-CUDA128, configuration testée sur RTX4060 :
-```powershell
 .\.venv\Scripts\python.exe -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
 .\.venv\Scripts\python.exe -m pip install -r requirements-runtime.txt
 ```
-Alternative CPU, à la place de la première commande :
-```powershell
-.\.venv\Scripts\python.exe -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu
-```
-Ne pas installer les deux variantes dans le même environnement. Vérifier CUDA sans prétendre qu’un pilote absent est corrigé par pip :
-```powershell
-.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
-```
-Les versions des dépendances sont celles de l’environnement source testé. Une installation réseau neuve n’a pas été effectuée lors de cette préparation ; sa disponibilité sur le PC cible doit être confirmée. Les outils de conversion de datasets peuvent demander des dépendances supplémentaires non nécessaires au serveur.
+Pour CPU, remplacer l'index cu128 par cpu dans la commande PyTorch. Ne pas installer les deux variantes. Un pilote NVIDIA compatible est nécessaire pour CUDA ; pip ne l'installe pas.
 
-## 3. Modèles indispensables
-Les chemins et SHA exacts sont dans MODEL_MANIFEST.json et CHECKPOINTS.md. Les checkpoints sont ignorés par Git et ne sont pas publiés avec cette préparation.
-
-Requis : YOLO final20époques, YOLO FoodSeg original (utilisé par le chargeur pour vérifier sa taxonomie), ViT Food101 et FoodCNN. L’ancien YOLO44époques est un secours facultatif.
-
-Les trois poids d’origine disposent de sources publiées par leurs auteurs ; l’outil vérifie les octets et SHA avant de les installer :
+## 3. Connexion et téléchargement
+Utiliser Python pour éviter le blocage éventuel de hf.exe par Windows. Le token n'est pas passé dans la ligne de commande :
 ```powershell
-.\.venv\Scripts\python.exe -B fetch_public_models.py
-```
-**Cette commande ne peut pas récupérer le checkpoint final entraîné localement.** Son absence reste une erreur bloquante. Ne pas le remplacer silencieusement par un autre modèle. Sa distribution distante reste à organiser après clarification des conditions de redistribution. En attendant, un transfert local autorisé doit le placer exactement dans :
-`runs/segment/training_foodseg/runs/foodseg103_finetune_20epochs/weights/best.pt`.
-
-Le script peut lister les fichiers sans télécharger : `python fetch_public_models.py --list`. Vérification finale :
-```powershell
+.\.venv\Scripts\python.exe -c "from huggingface_hub import login; login(add_to_git_credential=False)"
+.\.venv\Scripts\python.exe -B download_models.py
 .\.venv\Scripts\python.exe -B verify_model_files.py
 ```
-Un pointeur LFS ou fichier incomplet ne passe pas la vérification. GitHub bloque les fichiers Git ordinaires de plus de100Mio ; le ViT fait327,67Mio. LFS est installé mais son quota/récupération par le collègue n’a pas été confirmé. Aucun poids ou pointeur LFS n’a été indexé. Sources/licences et incertitudes : THIRD_PARTY_NOTICES.md.
+Le token est conservé dans le cache utilisateur Hugging Face, hors du projet. HF_TOKEN peut aussi être fourni par un gestionnaire de secrets dans l'environnement ; ne jamais l'afficher. Aucun .env n'est chargé automatiquement.
 
-## 4. Gemini, facultatif pour l’analyse photo
-La clé reste dans l’environnement du PowerShell lançant le serveur. Aucun .env réel n’est livré et .env.example n’est pas chargé automatiquement.
+Le téléchargeur utilise MODEL_MANIFEST.json et le commit Hugging Face fixé. Il télécharge également model_licenses_sources/SmartNutriFit_Sources_Licences.zip avec vérification SHA-256 : conserver cette archive de licences et sources avec les modèles. Il installe les quatre modèles à leurs chemins précis, y compris FoodCNN-main qui est frère de SmartNutriFit_FoodSeg. Les fichiers déjà valides sont conservés sans réseau ; les fichiers existants différents sont préservés et signalés. Relancer après interruption réutilise le cache Hugging Face. Les fichiers temporaires incomplets ne sont pas considérés comme des modèles installés.
+
+L'ancien checkpoint YOLO 44 époques est facultatif ; OPTIONAL MISSING n'est pas une erreur. Le YOLO original reste requis par la vérification de taxonomie. `download_models.py --check` vérifie sans réseau. `--cache-dir` permet de choisir un cache distinct. `--root` désigne la racine du dépôt, contenant les deux dossiers frères.
+
+## 4. Lancer l'application
 ```powershell
-$secureGeminiKey = Read-Host "Clé Gemini" -AsSecureString
+.\.venv\Scripts\python.exe -B analyse_nutrition.py --port 8768 --photo-workflow --device cuda:0 --demo-chicken-only --demo-salmon-only
+```
+Ouvrir http://127.0.0.1:8768/photo . Importer une image et analyser. Pour CPU, utiliser --device cpu. Ne pas démarrer un doublon si le port est occupé. Les modes de démonstration interprètent chicken duck comme poulet et fish comme saumon ; les omettre pour le comportement prudent, ils ne prouvent pas une distinction d'espèces par YOLO.
+
+Le module conserve YOLO, ViT, FoodCNN, Ciqual, les surfaces en pixels, les corrections et ArUco facultatif. Aucun endpoint JSON destiné au frontend commun n'est prétendu. BACKEND et frontEnd ne sont pas modifiés. Les grammes et la répartition par surfaces sont expérimentaux, pas des mesures ; un sous-total incomplet n'est pas un total exact.
+
+## 5. Gemini facultatif
+L'analyse photo fonctionne sans Gemini. Pour activer le conseiller dans le même PowerShell avant de lancer le serveur :
+```powershell
+$secureGeminiKey = Read-Host "Votre clé Gemini" -AsSecureString
 $env:GEMINI_API_KEY = [System.Net.NetworkCredential]::new('', $secureGeminiKey).Password
 $env:GEMINI_MODEL = 'gemini-flash-latest'
 ```
-Ne jamais afficher cette variable, l’ajouter à Git ou la coller dans une capture. Le serveur lit le modèle configuré, conserve la validation HTTPS, les délais10/90s et120s côté navigateur, les sessions et le rendu Markdown limité. Sans clé, l’analyse nutritionnelle reste disponible ; le conseiller signale une configuration manquante.
+Ne pas afficher ces variables, ne pas les committer. Les tests Gemini utilisent des réponses simulées ; aucun appel réel n'est nécessaire à l'installation. La conversation est liée au repas et les corrections actualisent le contexte.
 
-## 5. Lancer le module
-Depuis SmartNutriFit_FoodSeg/ :
+## 6. Corrections et tests
+Sur la page des résultats : ouvrir les corrections facultatives, ignorer une fausse détection puis Enregistrer les corrections. Réimporter exactement les mêmes octets, également après redémarrage : le message Corrections enregistrées appliquées doit apparaître. Les corrections sont dans results/manual_detection_corrections ; les anciennes corrections privées ne sont pas livrées.
 ```powershell
-.\.venv\Scripts\python.exe -B analyse_nutrition.py --port 8768 --photo-workflow --device cuda:0 --demo-chicken-only --demo-salmon-only --model "runs/segment/training_foodseg/runs/foodseg103_finetune_20epochs/weights/best.pt"
-```
-Pour CPU, remplacer --device cuda:0 par --device cpu. Pour un autre port, modifier8768. Ne pas créer deux serveurs sur le même port. Le lanceur alternatif `start_nutrition.ps1 -Device cpu` ou `-Device cuda:0` utilise le même backend. `start_gemini_chat.py` reste disponible ; sa configuration Gemini doit être présente et son option --restart n’arrête que ce projet après contrôle du port.
-
-Les modes de démonstration supposent poulet pour chicken duck et saumon pour fish. Les omettre pour conserver le comportement prudent. Ils ne distinguent pas les espèces grâce au modèle.
-
-Ouvrir http://127.0.0.1:8768/photo . Importer un JPEG/PNG, lancer l’analyse, vérifier les contours, les surfaces en pixels, poids estimés, valeurs Ciqual et avertissements. FoodCNN prédit un total estimatif ; sa répartition par surface n’est pas une mesure réelle. Bilan complet signifie calculable, pas précision prouvée.
-
-## 6. Corrections permanentes
-Importer une photo, cocher une fausse détection dans « Corrections facultatives et ArUco », puis cliquer sur Enregistrer les corrections. Réimporter les mêmes octets, puis recommencer après Ctrl+C et redémarrage. Le message Corrections enregistrées appliquées doit apparaître. Les contours, portions, nutrition et contexte chatbot doivent exclure la détection ; le fichier predictions.json initial demeure inchangé.
-
-Stockage créé à la demande : results/manual_detection_corrections/<sha256>.json, avec historique. Correspondance classe/masque/boîte/surface/centroïde et abstention si ambiguë. Une autre photo ne reçoit pas ces corrections. Les corrections réelles du poste d’origine sont conservées localement et exclues du Git public. Leur transfert privé, si souhaité, est facultatif ; le module peut démarrer avec un registre vide.
-
-## 7. Tests
-Sans modèles ni API réelle, après installation des dépendances :
-```powershell
-.\.venv\Scripts\python.exe -B -m unittest test_chatbot test_detection_corrections test_detection_corrections_persistence test_photo_nutrition.WeightTests test_photo_nutrition.ReliabilityTests test_trained_postprocessing test_service_context test_weight_validation
+.\.venv\Scripts\python.exe -B -m unittest test_download_models test_chatbot test_detection_corrections test_detection_corrections_persistence test_gemini_startup test_portion_conflicts test_photo_nutrition.WeightTests test_photo_nutrition.ReliabilityTests test_trained_postprocessing test_service_context test_weight_validation
 node test_chatbot_browser.cjs
 node test_chatbot_markdown.cjs
 ```
-Node est uniquement requis pour les tests frontend, pas pour le serveur. Le rejeu d’une vraie photo archivée est facultatif et explicitement ignoré si ses ressources locales non publiées sont absentes. Les tests synthétiques de disque/nouveau workflow et de géométrie restent actifs. Le test historique d’intégration CUDA est distinct et dépend de ressources locales ; une réussite unitaire ne garantit pas sa réussite.
+Node est requis seulement pour les tests JavaScript. Le test d'archives privées est ignoré si ses ressources ne sont pas présentes. Aucun entraînement n'est lancé.
 
-Test réel du chatbot : après une analyse, demander l’explication du repas, puis poser plusieurs questions. Vérifier que les valeurs suivent les corrections. Les tests automatisés utilisent un fournisseur simulé et ne valident pas votre clé Google.
+## 7. Dépannage et licences
+401/403/404 Hugging Face : vérifier le token et son accès explicite à ce dépôt privé. Ne pas partager un token global Write. Réseau/TLS : conserver la vérification HTTPS, vérifier connexion/proxy et relancer ; ne pas désactiver les protections Windows. SHA différent : fichier préservé, vérifier sa provenance avant tout remplacement manuel. ERR_CONNECTION_REFUSED : lancer le serveur, vérifier le port et consulter son terminal. CUDA indisponible : contrôler le pilote ou utiliser CPU.
 
-## 8. Dépannage
-- Connexion refusée : vérifier le terminal et le port, relancer sans doublon.
-- Modèle absent : installer le bon fichier et vérifier taille/SHA, pas un fichier de même nom arbitraire.
-- Fiche Ciqual manquante : bilan incomplet explicite ; ne pas inventer de référence.
-- CUDA indisponible : vérifier le pilote ou choisir explicitement cpu.
-- Bouton absent : vérifier le journal persistent-corrections-v2 et actualiser les assets ; réimporter une photo si l’ancienne analyse n’a pas de hash d’import.
-- Correction non reconnue : identité du fichier, masque et classe peuvent avoir changé ; vérifier avant de confirmer à nouveau.
-- Gemini : variables dans le même terminal, modèle accessible, erreurs HTTP/quota/TLS distinctes ; ne jamais désactiver la vérification HTTPS.
-- Redémarrage : les conversations ne sont pas persistées durablement par défaut, les exclusions YOLO le sont.
-
-## 9. Blocages avant publication
-Les valeurs sensibles déjà suivies dans BACKEND doivent être traitées avec leurs auteurs : rotation/révocation si utilisées, variables d’environnement, revue de l’historique. Retirer une valeur du dernier fichier ne l’efface pas des commits précédents. Aucun historique partagé ne doit être réécrit automatiquement et aucun push forcé n’est autorisé.
-
-Le checkpoint final doit aussi avoir un canal de récupération et des conditions de redistribution clarifiées. Tant que ces deux points ne sont pas traités, cette préparation locale ne constitue pas une livraison GitHub complète.
+FoodCNN MIT, ViT Apache-2.0 déclarée ; notices YOLO Apache amont et obligations AGPL applicables conservées, avec autorisation des seules contributions originales couvertes. Lire THIRD_PARTY_NOTICES.md et YOLO_LICENSE_SCOPE.md. Licences et sources correspondantes accompagnent les modèles dans le dépôt privé. Aucun droit n'est attribué aux contributions indépendantes des collègues.

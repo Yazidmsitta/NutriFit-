@@ -6,8 +6,9 @@
       "sha256": "7ff216c3e48f079835749057f79e7c902e3b2d66e10c8512489bac0f646c6d2b",
       "required": true,
       "source_url": null,
-      "distribution_note": "Locally fine-tuned final checkpoint; remote distribution not yet arranged",
-      "storage": "local-only; ignored; NOT published"
+      "distribution_note": "See private release licenses, attributions and corresponding sources",
+      "storage": "Private Hugging Face release, revision pinned; not stored in GitHub",
+      "hf_path": "SmartNutriFit_FoodSeg/runs/segment/training_foodseg/runs/foodseg103_finetune_20epochs/weights/best.pt"
     },
     {
       "path": "SmartNutriFit_FoodSeg/models/yolov8_foodseg/yolov8_foodseg103.pt",
@@ -15,8 +16,9 @@
       "sha256": "d748fe6fdc83f7c3f650587ec71b42fffabdd614c2fdc5e873363468c243c855",
       "required": true,
       "source_url": "https://huggingface.co/magnusdtd/yolov8-foodseg103/resolve/cd5730d1f55638b304a9ec249931301e069d3f88/yolov8_foodseg103.pt",
-      "distribution_note": "Original source; review its license terms",
-      "storage": "local-only; ignored; NOT published"
+      "distribution_note": "See private release licenses, attributions and corresponding sources",
+      "storage": "Private Hugging Face release, revision pinned; not stored in GitHub",
+      "hf_path": "SmartNutriFit_FoodSeg/models/yolov8_foodseg/yolov8_foodseg103.pt"
     },
     {
       "path": "SmartNutriFit_FoodSeg/models/dish_vit_food101/pytorch_model.bin",
@@ -24,8 +26,9 @@
       "sha256": "33d6b7d44c0bb524fbb6f6d3b7d1f7c8d7c703b58882bf2a845355d9411f566d",
       "required": true,
       "source_url": "https://huggingface.co/nateraw/food/resolve/8991abd49ea01ebf502aeda51d4f12a59c603e01/pytorch_model.bin",
-      "distribution_note": "Apache-2.0 declared upstream",
-      "storage": "local-only; ignored; NOT published"
+      "distribution_note": "See private release licenses, attributions and corresponding sources",
+      "storage": "Private Hugging Face release, revision pinned; not stored in GitHub",
+      "hf_path": "SmartNutriFit_FoodSeg/models/dish_vit_food101/pytorch_model.bin"
     },
     {
       "path": "FoodCNN-main/best_finetuned_combined_model.pth",
@@ -33,8 +36,9 @@
       "sha256": "afd8462c5908778d3d0d0bb96f59d3ea082adce17c35e62e46cd41d8df7d50ad",
       "required": true,
       "source_url": "https://raw.githubusercontent.com/FoodCNN/FoodCNN/main/best_finetuned_combined_model.pth",
-      "distribution_note": "MIT upstream, exact SHA required",
-      "storage": "local-only; ignored; NOT published"
+      "distribution_note": "See private release licenses, attributions and corresponding sources",
+      "storage": "Private Hugging Face release, revision pinned; not stored in GitHub",
+      "hf_path": "FoodCNN-main/best_finetuned_combined_model.pth"
     },
     {
       "path": "SmartNutriFit_FoodSeg/training_foodseg/runs/foodseg103_long_50epochs/weights/best.pt",
@@ -45,5 +49,17 @@
       "distribution_note": "Old local trained fallback retained",
       "storage": "local-only; ignored; NOT published"
     }
-  ]
+  ],
+  "huggingface": {
+    "repo_id": "AmineCh11/SmartNutriFit-Models",
+    "revision": "3dabc154c3ae55e3370cb5e2670381d9d18464cd",
+    "private": true
+  },
+  "source_bundle": {
+    "path": "model_licenses_sources/SmartNutriFit_Sources_Licences.zip",
+    "hf_path": "SmartNutriFit_Sources_Licences.zip",
+    "bytes": 3987828,
+    "sha256": "28670a99e856e3b094d4f3ed90b66d78138eddb40f118dba1006cbe613ef9b94",
+    "required": true
+  }
 }

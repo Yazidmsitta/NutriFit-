@@ -62,3 +62,12 @@ publication_review/
 
 # Bounded model download temporaries
 **/*.partial
+
+# Local Hugging Face caches and credentials
+**/.hf_test_cache/
+**/.hf_cache/
+**/.cache/huggingface/
+**/.huggingface/
+
+# Downloaded corresponding sources bundle (hosted on Hugging Face)
+/model_licenses_sources/
