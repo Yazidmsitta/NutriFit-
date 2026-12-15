@@ -47,18 +47,23 @@ class RecognitionPipeline:
         assert self.yolo.task == 'segment' and self.yolo.model.model[-1].nc == len(self.yolo.names) == 104
         if self.profile == 'trained':
             manifest = json.loads((self.root / 'config/foodseg_trained.json').read_bytes())
-            checkpoint = self.root / manifest['checkpoint']
+            override = os.environ.get('SMARTNUTRIFIT_YOLO_MODEL')
+            checkpoint = Path(override).resolve() if override else self.root / manifest['checkpoint']
+            if not checkpoint.is_file():
+                raise FileNotFoundError(checkpoint)
             expected_names = {int(k): v for k, v in manifest['names'].items()}
             actual_hash = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
-            if actual_hash != manifest['sha256']:
+            if not override and actual_hash != manifest['sha256']:
                 raise RuntimeError('Trained checkpoint integrity mismatch.')
             if self.yolo.names != expected_names:
                 raise RuntimeError('Trained manifest taxonomy differs from the original model.')
             self.yolo = YOLO(str(checkpoint))
             if self.yolo.task != 'segment' or self.yolo.names != expected_names or self.yolo.model.model[-1].nc != 104:
                 raise RuntimeError('Trained checkpoint taxonomy mismatch.')
+            if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != actual_hash:
+                raise RuntimeError('Selected YOLO checkpoint changed while loading.')
             self.provenance['yolo'] = dict(checkpoint=str(checkpoint.resolve()),
-                                          sha256=actual_hash, profile='trained')
+                                          sha256=actual_hash, profile='trained', selected_by_cli=bool(override))
 
 
     def predict(self, image_path, output_dir, detection_conf=0.25, ingredient_review=0.5, dish_review=0.6, dish_margin=0.15, *, find_alternatives=False, multiscale=False, compose_pizza=False):

@@ -1,5 +1,6 @@
 """Serve manual nutrition calculation locally, using only the standard library."""
 import argparse
+import os
 from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -8,7 +9,7 @@ from urllib.parse import parse_qs
 from smartnutrifit.nutrition import NUTRIENTS, calculate, load_validation, save_analysis
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_VALIDATION = ROOT / 'results/ingredient_validation/test5/validated_e1b6eb2f23f749dea4e6e4fce044a0f6.json'
+DEFAULT_VALIDATION = ROOT / 'examples/manual_portions.json'
 SUGGESTIONS = {'rice': '9104', 'broccoli': '20351', 'carrot': '20307', 'kiwi': '13021', 'strawberry': '13014', 'blueberry': '13028', 'shrimp': '10007', 'pasta': '9811', 'noodles': '9811', 'pizza': '25516', 'cauliflower': '20017', 'corn': '20066', 'sausage': '30011', 'egg': '22505', 'bread': '7110', 'avocado': '13004', 'french beans': '20030', 'green beans': '20030', 'potato': '4048', 'steak': '6200', 'tomato': '20385', 'lettuce': '20031', 'pineapple': '13002', 'watermelon': '13036'}
 
 
@@ -53,13 +54,25 @@ def main():
     parser.add_argument('--demo-salmon-only', action='store_true')
     parser.add_argument('--demo-chicken-only', action='store_true')
     parser.add_argument('--photo-workflow', action='store_true')
+    parser.add_argument('--model', type=Path, help='Checkpoint YOLO de segmentation a 104 classes pour le mode photo.')
     parser.add_argument('--device', default='cuda:0')
     parser.add_argument('--port', type=int, default=8767)
     args = parser.parse_args()
+    if args.model is not None:
+        if not args.photo_workflow:
+            parser.error('--model necessite --photo-workflow.')
+        checkpoint = args.model if args.model.is_absolute() else ROOT / args.model
+        checkpoint = checkpoint.resolve()
+        if not checkpoint.is_file() or checkpoint.suffix.lower() != '.pt':
+            parser.error(f'Checkpoint YOLO .pt absent ou invalide : {checkpoint}')
+        os.environ['SMARTNUTRIFIT_YOLO_MODEL'] = str(checkpoint)
+        os.environ['SMARTNUTRIFIT_RECOGNITION'] = 'trained'
     catalog = json.loads((ROOT / 'ciqual_nutrition.json').read_text(encoding='utf-8'))
     photo_route = None
     if args.photo_workflow:
-        from smartnutrifit.photo_nutrition import make_photo_workflow
+        from smartnutrifit import photo_nutrition
+        from smartnutrifit.photo_nutrition import make_photo_workflow, PHOTO_UI_VERSION
+        print(f'Interface photo chargee : {photo_nutrition.__file__} | {PHOTO_UI_VERSION}', flush=True)
         photo_route = make_photo_workflow(ROOT, catalog, SUGGESTIONS, args.device, demo_chicken_only=args.demo_chicken_only,
                                          demo_salmon_only=args.demo_salmon_only)
     validation, digest = load_validation(args.validation)

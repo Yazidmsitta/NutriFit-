@@ -14,8 +14,8 @@ def main():
         if relative.is_absolute() or not path.is_relative_to(root):
             raise ValueError('Invalid model path outside repository.')
         if not path.is_file():
-            print('MISSING:', record['path'])
-            failed = True
+            print('MISSING:' if record.get('required', True) else 'OPTIONAL MISSING:', record['path'])
+            failed |= record.get('required', True)
             continue
         with path.open('rb') as stream:
             digest = hashlib.file_digest(stream, 'sha256').hexdigest()

@@ -1,6 +1,6 @@
 {
-  "checkpoint": "training_foodseg/runs/foodseg103_long_50epochs/weights/best.pt",
-  "sha256": "0a1b46ad73af4836f55ed646265799800742e3f3cba7a746be2967c584ecc96c",
+  "checkpoint": "runs/segment/training_foodseg/runs/foodseg103_finetune_20epochs/weights/best.pt",
+  "sha256": "7ff216c3e48f079835749057f79e7c902e3b2d66e10c8512489bac0f646c6d2b",
   "names": {
     "0": "background",
     "1": "candy",
