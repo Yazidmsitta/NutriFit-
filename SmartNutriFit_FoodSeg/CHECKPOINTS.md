@@ -1,6 +1,6 @@
 # Checkpoints Smart NutriFit
 
-Les quatre modèles requis sont disponibles dans le dépôt privé https://huggingface.co/AmineCh11/SmartNutriFit-Models . Ils restent ignorés par GitHub. Après accès autorisé et connexion Python, utiliser download_models.py puis verify_model_files.py. Les chemins et la révision sont épinglés dans MODEL_MANIFEST.json.
+Les quatre modèles requis sont disponibles dans le dépôt public https://huggingface.co/AmineCh11/SmartNutriFit-Models . Ils restent ignorés par GitHub. Sans compte ni token, utiliser download_models.py puis verify_model_files.py. Les chemins et la révision sont épinglés dans MODEL_MANIFEST.json.
 
 | Chemin relatif au dépôt | Mio | Requis | SHA256 |
 |---|---:|---|---|

@@ -1,7 +1,5 @@
-# Livraison Internet Smart NutriFit
+# Livraison Internet Smart NutriFit — accès public
 
-Code sur Detection_Repas, quatre checkpoints et leurs licences/sources sur https://huggingface.co/AmineCh11/SmartNutriFit-Models (privé). Installation par download_models.py avec révision fixe et SHA-256. Aucun token dans GitHub et aucun changement BACKEND/frontEnd.
+Code sur Detection_Repas, quatre checkpoints et leurs licences/sources sur https://huggingface.co/AmineCh11/SmartNutriFit-Models (public). Installation anonyme par download_models.py avec révision fixe et SHA-256. Aucun token Hugging Face, compte ou invitation nécessaire. Aucun changement BACKEND/frontEnd.
 
-L'accès du collègue reste à configurer explicitement, via un token dédié limité à la lecture de ce seul dépôt ou un accès organisationnel autorisé. Son compte connecté seul ne suffit pas. Ne pas partager le token Write du propriétaire. Voir INSTALLATION_SMART_NUTRIFIT.md.
-
-Les résultats réels sont dans VALIDATION_INSTALLATION_HF.md. Aucun entraînement ni appel réel Gemini. Les poids restent des estimations expérimentales.
+Voir INSTALLATION_SMART_NUTRIFIT.md et VALIDATION_INSTALLATION_PUBLIQUE.md pour les commandes et vérifications. VALIDATION_INSTALLATION_HF.md documente l'ancienne livraison lorsqu'elle était privée, pas les conditions actuelles d'accès. Aucune modification des poids, aucun entraînement et aucun appel Gemini réel. Les estimations de grammes restent expérimentales.

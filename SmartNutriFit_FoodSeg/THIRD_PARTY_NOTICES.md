@@ -2,7 +2,7 @@
 
 ## Portée de la publication
 
-Ce dépôt distribue le code d'intégration, les configurations et les résultats agrégés. Il ne distribue aucun checkpoint dans GitHub : les poids, notices et sources sont sur Hugging Face privé. Aucun dataset, photo personnelle ou annotation privée n'est publié. Aucun texte ci-dessous n'accorde de droits supplémentaires sur des poids. Le backend des collaborateurs et ses licences ne sont pas modifiés.
+Ce dépôt distribue le code d'intégration, les configurations et les résultats agrégés. Il ne distribue aucun checkpoint dans GitHub : les poids, notices et sources sont sur Hugging Face public. Aucun dataset, photo personnelle ou annotation privée n'est publié. Aucun texte ci-dessous n'accorde de droits supplémentaires sur des poids. Le backend des collaborateurs et ses licences ne sont pas modifiés.
 
 ## FoodCNN — MIT
 
@@ -14,7 +14,7 @@ Source : https://huggingface.co/nateraw/food/tree/8991abd49ea01ebf502aeda51d4f12
 
 ## YOLO FoodSeg103 et Ultralytics — incertitude sur les poids
 
-Source originale : https://huggingface.co/magnusdtd/yolov8-foodseg103/tree/cd5730d1f55638b304a9ec249931301e069d3f88. La fiche annonce Apache-2.0 ; les métadonnées des checkpoints original et entraîné indiquent AGPL-3.0. Les mentions AGPL sont automatiquement inscrites par Ultralytics et ne prouvent pas une double licence au choix. Les notices Apache amont et les obligations AGPL applicables sont conservées. Le titulaire autorise explicitement la remise sous AGPL-3.0 de ses seules contributions originales couvertes avec leurs sources, sans attribuer de licence aux contributions indépendantes des collègues. Voir YOLO_LICENSE_SCOPE.md. Les poids et sources correspondantes sont distribués séparément sur le dépôt privé AmineCh11/SmartNutriFit-Models, sans suppression des droits amont.
+Source originale : https://huggingface.co/magnusdtd/yolov8-foodseg103/tree/cd5730d1f55638b304a9ec249931301e069d3f88. La fiche annonce Apache-2.0 ; les métadonnées des checkpoints original et entraîné indiquent AGPL-3.0. Les mentions AGPL sont automatiquement inscrites par Ultralytics et ne prouvent pas une double licence au choix. Les notices Apache amont et les obligations AGPL applicables sont conservées. Le titulaire autorise explicitement la remise sous AGPL-3.0 de ses seules contributions originales couvertes avec leurs sources, sans attribuer de licence aux contributions indépendantes des collègues. Voir YOLO_LICENSE_SCOPE.md. Les poids et sources correspondantes sont distribués séparément sur le dépôt public AmineCh11/SmartNutriFit-Models, sans suppression des droits amont.
 
 Le code d'intégration utilise le paquet Ultralytics, sans copier ni distribuer ce paquet ici. Ses conditions AGPL-3.0/Enterprise restent applicables à son utilisation : https://www.ultralytics.com/license. Le texte de licence de la dépendance est conservé dans licenses/ULTRALYTICS-AGPL-3.0.txt. Exclure les poids ne supprime pas ces obligations. L'étendue des obligations au projet combiné doit être examinée selon l'intégration ; ce document ne relicencie pas les contributions des collaborateurs.
 

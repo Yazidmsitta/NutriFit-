@@ -1,4 +1,6 @@
-# Validation de la livraison Internet Smart NutriFit
+# Historique : validation initiale de la livraison privée Smart NutriFit
+
+**Historique conservé : le dépôt est désormais public. Les instructions actuelles et tests anonymes figurent dans INSTALLATION_SMART_NUTRIFIT.md et VALIDATION_INSTALLATION_PUBLIQUE.md.**
 
 ## Sources de livraison
 - GitHub : https://github.com/Yazidmsitta/NutriFit-/tree/Detection_Repas
