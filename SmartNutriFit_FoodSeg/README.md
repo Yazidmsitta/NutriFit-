@@ -1,0 +1,13 @@
+# Smart NutriFit — module nutritionnel final
+
+Le code local préparé regroupe YOLOv8n-seg FoodSeg103 final20époques (104indices), ViT Food101, FoodCNN, Ciqual2025, corrections permanentes par image et chatbot Gemini avec Markdown sécurisé.
+
+**Code publié ; quatre modèles disponibles sur le dépôt public Hugging Face AmineCh11/SmartNutriFit-Models.** Utiliser download_models.py puis verify_model_files.py : aucun compte ni token Hugging Face nécessaire.
+
+Guide complet : [INSTALLATION_SMART_NUTRIFIT.md](../INSTALLATION_SMART_NUTRIFIT.md). Modèles : [CHECKPOINTS.md](CHECKPOINTS.md). Conditions : [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Le profil trained pointe vers runs/segment/training_foodseg/runs/foodseg103_finetune_20epochs/weights/best.pt. L’ancien modèle est conservé localement ; --model permet un choix explicite sans modifier les poids. Les classes, FoodCNN, la répartition des grammes et les calculs Ciqual restent ceux du projet original.
+
+Le serveur utilise /photo et fonctionne localement en CUDA ou CPU explicitement choisi. Aucun endpoint d’analyse JSON d’intégration au frontend commun n’est prétendu ; ce raccordement reste à définir avec le collègue.
+
+Les datasets complets, photos personnelles, .venv, caches, clés, résultats privés et registre réel des corrections ne sont pas publiés. Les tests synthétiques sont fournis ; le rejeu de sorties historiques privées est facultatif.

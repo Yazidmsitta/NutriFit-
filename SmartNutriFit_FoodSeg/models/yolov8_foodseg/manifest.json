@@ -1,0 +1,12 @@
+{
+  "repo": "magnusdtd/yolov8-foodseg103",
+  "revision": "cd5730d1f55638b304a9ec249931301e069d3f88",
+  "files": [
+    {
+      "name": "yolov8_foodseg103.pt",
+      "size": 7489863,
+      "sha256": "d748fe6fdc83f7c3f650587ec71b42fffabdd614c2fdc5e873363468c243c855",
+      "published_sha256": "d748fe6fdc83f7c3f650587ec71b42fffabdd614c2fdc5e873363468c243c855"
+    }
+  ]
+}

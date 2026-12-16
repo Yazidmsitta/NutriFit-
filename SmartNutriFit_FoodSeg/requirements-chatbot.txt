@@ -1,0 +1,2 @@
+# Client Gemini local : version presente et testee, aucune installation effectuee.
+requests==2.34.2

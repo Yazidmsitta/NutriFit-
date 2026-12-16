@@ -1,0 +1,322 @@
+{
+  "source": "Anses, Ciqual 2025, V1",
+  "doi": "https://doi.org/10.57745/RDMHWY",
+  "data_url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/666260",
+  "source_sha256": "5555c572fa3735991298d832d0427788fa69a11b4fd20a5d580d58942369fbb0",
+  "foods": {
+    "13002": {
+      "label": "Ananas, chair sans peau, cru",
+      "per_100g": {
+        "kcal": 51.6,
+        "protein_g": 0.25,
+        "carbs_g": 11.7,
+        "fat_g": 0.5
+      },
+      "upper_bound_nutrients": [
+        "fat_g"
+      ]
+    },
+    "13036": {
+      "label": "Pastèque, chair sans peau, sans pépins, crue",
+      "per_100g": {
+        "kcal": 35.4,
+        "protein_g": 0.69,
+        "carbs_g": 8.33,
+        "fat_g": 0.5
+      },
+      "upper_bound_nutrients": [
+        "fat_g"
+      ]
+    },
+    "20304": {
+      "label": "Brocoli, cuit à la vapeur",
+      "per_100g": {
+        "kcal": 38.0,
+        "protein_g": 4.13,
+        "carbs_g": 2.53,
+        "fat_g": 0.7
+      }
+    },
+    "20307": {
+      "label": "Carotte, cuite à la vapeur",
+      "per_100g": {
+        "kcal": 40.3,
+        "protein_g": 0.63,
+        "carbs_g": 7.33,
+        "fat_g": 0.3
+      }
+    },
+    "20351": {
+      "label": "Brocoli, cuit (aliment moyen)",
+      "per_100g": {
+        "kcal": 30.0,
+        "protein_g": 3.17,
+        "carbs_g": 1.79,
+        "fat_g": 0.6
+      }
+    },
+    "9104": {
+      "label": "Riz blanc, cuit, sans sel ajouté",
+      "per_100g": {
+        "kcal": 155.0,
+        "protein_g": 3.15,
+        "carbs_g": 33.2,
+        "fat_g": 0.7
+      }
+    },
+    "26229": {
+      "label": "Saumon, grillé/poêlé",
+      "per_100g": {
+        "kcal": 223.0,
+        "protein_g": 25.5,
+        "carbs_g": 0.0,
+        "fat_g": 13.5
+      }
+    },
+    "11014": {
+      "label": "Persil, frais",
+      "per_100g": {
+        "kcal": 42.5,
+        "protein_g": 2.97,
+        "carbs_g": 4.1,
+        "fat_g": 0.63
+      }
+    },
+    "11027": {
+      "label": "Menthe, fraîche",
+      "per_100g": {
+        "kcal": 57.6,
+        "protein_g": 3.52,
+        "carbs_g": 5.3,
+        "fat_g": 0.84
+      }
+    },
+    "11094": {
+      "label": "Coriandre, fraiche",
+      "per_100g": {
+        "kcal": 22.3,
+        "protein_g": 2.13,
+        "carbs_g": 0.87,
+        "fat_g": 0.52
+      }
+    },
+    "13014": {
+      "label": "Fraise, crue (lipides : borne superieure Ciqual)",
+      "per_100g": {
+        "kcal": 35.1,
+        "protein_g": 0.63,
+        "carbs_g": 6.03,
+        "fat_g": 0.5
+      },
+      "upper_bound_nutrients": [
+        "fat_g"
+      ]
+    },
+    "13028": {
+      "label": "Myrtille, crue",
+      "per_100g": {
+        "kcal": 57.7,
+        "protein_g": 0.87,
+        "carbs_g": 10.6,
+        "fat_g": 0.33
+      },
+      "upper_bound_nutrients": []
+    },
+    "13021": {
+      "label": "Kiwi, chair sans peau, avec pépins, cru",
+      "per_100g": {
+        "kcal": 60.9,
+        "protein_g": 0.88,
+        "carbs_g": 11.0,
+        "fat_g": 0.6
+      },
+      "upper_bound_nutrients": []
+    },
+    "10007": {
+      "label": "Crevette, cuite",
+      "per_100g": {
+        "kcal": 91.3,
+        "protein_g": 20.5,
+        "carbs_g": 0.2,
+        "fat_g": 0.79
+      }
+    },
+    "9811": {
+      "label": "Pâtes sèches, standard, cuites, sans sel ajouté",
+      "per_100g": {
+        "kcal": 167,
+        "protein_g": 6.1,
+        "carbs_g": 31.4,
+        "fat_g": 1.1
+      }
+    },
+    "20017": {
+      "label": "Chou-fleur, bouilli/cuit à l'eau",
+      "per_100g": {
+        "kcal": 20.9,
+        "protein_g": 1.6,
+        "carbs_g": 1.6,
+        "fat_g": 0.46
+      }
+    },
+    "20049": {
+      "label": "Maïs doux, en épis, cuit",
+      "per_100g": {
+        "kcal": 106.0,
+        "protein_g": 3.41,
+        "carbs_g": 18.6,
+        "fat_g": 1.5
+      }
+    },
+    "20066": {
+      "label": "Maïs doux, appertisé, égoutté",
+      "per_100g": {
+        "kcal": 105.0,
+        "protein_g": 2.66,
+        "carbs_g": 18.3,
+        "fat_g": 1.68
+      }
+    },
+    "20312": {
+      "label": "Chou-fleur, cuit à la vapeur",
+      "per_100g": {
+        "kcal": 30.5,
+        "protein_g": 2.56,
+        "carbs_g": 3.41,
+        "fat_g": 0.3
+      }
+    },
+    "30011": {
+      "label": "Saucisse de Toulouse cuite",
+      "per_100g": {
+        "kcal": 279.0,
+        "protein_g": 18.8,
+        "carbs_g": 1.28,
+        "fat_g": 22.1
+      }
+    },
+    "30134": {
+      "label": "Saucisse de Francfort",
+      "per_100g": {
+        "kcal": 279.0,
+        "protein_g": 13.7,
+        "carbs_g": 3.37,
+        "fat_g": 23.4
+      }
+    },
+    "22505": {
+      "label": "Oeuf au plat, sans matière grasse",
+      "per_100g": {
+        "kcal": 157,
+        "protein_g": 14.6,
+        "carbs_g": 1.4,
+        "fat_g": 10.4
+      }
+    },
+    "7110": {
+      "label": "Pain complet ou intégral (farine T150)",
+      "per_100g": {
+        "kcal": 234,
+        "protein_g": 8.66,
+        "carbs_g": 41.2,
+        "fat_g": 1.7
+      }
+    },
+    "7100": {
+      "label": "Pain de campagne",
+      "per_100g": {
+        "kcal": 253,
+        "protein_g": 7.52,
+        "carbs_g": 50,
+        "fat_g": 1.3
+      }
+    },
+    "7402": {
+      "label": "Pain grillé au blé complet, tranches, préemballé",
+      "per_100g": {
+        "kcal": 390,
+        "protein_g": 10.3,
+        "carbs_g": 69.4,
+        "fat_g": 5.6
+      }
+    },
+    "13004": {
+      "label": "Avocat, chair sans peau ni noyau, cru",
+      "per_100g": {
+        "kcal": 203,
+        "protein_g": 1.56,
+        "carbs_g": 0,
+        "fat_g": 20.6
+      },
+      "trace_nutrients": [
+        "carbs_g"
+      ]
+    },
+    "36018": {
+      "label": "Poulet, filet sans peau grillé/poêlé",
+      "per_100g": {
+        "kcal": 141,
+        "protein_g": 30.1,
+        "carbs_g": 0,
+        "fat_g": 2
+      }
+    },
+    "20030": {
+      "label": "Haricot vert, cuit",
+      "per_100g": {
+        "kcal": 29.4,
+        "protein_g": 2,
+        "carbs_g": 3,
+        "fat_g": 0.17
+      }
+    },
+    "4048": {
+      "label": "Pomme de terre, cuite (aliment moyen)",
+      "per_100g": {
+        "kcal": 94.9,
+        "protein_g": 2.05,
+        "carbs_g": 17.2,
+        "fat_g": 1.58
+      }
+    },
+    "6200": {
+      "label": "Bœuf, steak ou bifteck grillé/poêlé",
+      "per_100g": {
+        "kcal": 128,
+        "protein_g": 27.6,
+        "carbs_g": 0,
+        "fat_g": 1.95
+      }
+    },
+    "25516": {
+      "label": "Pizza (aliment moyen)",
+      "per_100g": {
+        "kcal": 234,
+        "protein_g": 10,
+        "carbs_g": 27.4,
+        "fat_g": 8.88
+      }
+    },
+    "20385": {
+      "label": "Tomate sans précision, crue (aliment moyen)",
+      "per_100g": {
+        "kcal": 19.2,
+        "protein_g": 0.6,
+        "carbs_g": 3.69,
+        "fat_g": 0.5
+      },
+      "upper_bound_nutrients": [
+        "fat_g"
+      ]
+    },
+    "20031": {
+      "label": "Laitue, crue",
+      "per_100g": {
+        "kcal": 14.7,
+        "protein_g": 1.35,
+        "carbs_g": 1.22,
+        "fat_g": 0.2
+      }
+    }
+  }
+}
